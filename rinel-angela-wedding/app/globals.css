@@ -83,6 +83,8 @@ body {
   margin: calc(4.5 * var(--u)) 0 0; max-width: calc(62 * var(--u)); font-family: var(--font-serif), serif;
   font-size: calc(3.7 * var(--u)); line-height: 1.5; text-wrap: balance;
 }
+.inner-text p { margin: 0; text-wrap: balance; }
+.rule { display: block; width: calc(14 * var(--u)); height: 1px; margin: calc(2.4 * var(--u)) auto; background: var(--seam); }
 .inner-save { margin: calc(6 * var(--u)) 0 0; font-size: calc(3 * var(--u)); font-weight: 500; letter-spacing: 0.22em; }
 .inner-date { margin: calc(1.5 * var(--u)) 0 0; font-size: calc(4.2 * var(--u)); font-weight: 500; }
 .slot { margin-top: calc(7 * var(--u)); height: calc(12 * var(--u)); width: 100%; display: grid; place-items: center; }
