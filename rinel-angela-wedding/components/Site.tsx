@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
+import PaperCopy from "./PaperCopy";
 
 const HOME = "r&a-invitation";
 const LINKS = [
@@ -54,9 +54,6 @@ export default function Site() {
   return (
     <>
       <header className="topbar">
-        <a className="brand" href={"#" + HOME} aria-label="Home">
-          <Image src="/images/crest.png" alt="R&A" width={374} height={312} />
-        </a>
         <nav aria-label="Main">
           <ul>
             {LINKS.map((l) => (
@@ -70,15 +67,10 @@ export default function Site() {
 
       <main>
         <section id={HOME} className="hero">
-          <div className="hero-inner">
-            <Image className="hero-crest" src="/images/crest.png" alt="" width={374} height={312} />
-            <h1 className="hero-names">Rinel &amp; Angela Kate</h1>
-            <p className="hero-text">
-              Together with their families, invite you to celebrate the beginning of their forever.
-            </p>
-            <p className="hero-save">SAVE THE DATE</p>
-            <p className="hero-date">January 23, 2027 @ 9:00 AM</p>
-            <Countdown />
+          <div className="hero-col">
+            <div className="hero-pad">
+              <PaperCopy asH1 slot={<Countdown />} />
+            </div>
           </div>
         </section>
 
