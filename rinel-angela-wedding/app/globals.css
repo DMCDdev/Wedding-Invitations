@@ -36,7 +36,8 @@ body {
   isolation: isolate;
 }
 .entrance-bg {
-  object-fit: cover; object-position: 50% 50%; z-index: -1;
+  position: absolute; inset: 0; z-index: -1;
+  background: url("/images/entrance-bg.webp") 50% 50% / cover no-repeat;
   transform: scale(1.12); transition: transform 1.8s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 /* camera pulls back once the seal is tapped */
@@ -196,7 +197,9 @@ body {
 /* The page is the paper itself: same width, same unit, over the same linen as the zoom. */
 /* the linen is only there for the zoom; once it settles it fades to plain paper */
 .site-bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; background: var(--grain), var(--sheet); }
-.site-bg-img { object-fit: cover; object-position: 50% 50%; transform: scale(1.35); animation: fade-out 0.8s 1.3s both; }
+.site-bg-img {
+  position: absolute; inset: 0; background: url("/images/entrance-bg.webp") 50% 50% / cover no-repeat; transform: scale(1.35);   animation: fade-out 0.8s 1.3s both;
+}
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes ring-out { to { box-shadow: 0 0 0 0 transparent; } }
 
@@ -273,9 +276,9 @@ body {
 }
 
 @media (max-width: 640px) {
-  .entrance-bg, .site-bg-img { object-position: 68% 50%; }
-  .card { --w: min(70vw, 56svh); --angle: 130deg; }
-  .card:not([data-stage="closed"]) { transform: scale(0.78); }
+  /* portrait background; the card sits low so the "You're Invited!" envelope stays above it */
+  .entrance-bg, .site-bg-img { background-image: url("/images/entrance-bg-mobile.webp"); }
+  .card { --w: min(52vw, 24.2svh); --angle: 130deg; translate: 0 17svh; }
   .topbar { padding: 0 1rem; }
   .topbar ul { overflow-x: auto; }
   .topbar ul { gap: 1rem; }

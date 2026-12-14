@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Calendar from "./Calendar";
 import PaperCopy from "./PaperCopy";
 
@@ -56,7 +55,7 @@ export default function Site() {
   return (
     <>
       <div className="site-bg" aria-hidden>
-        <Image className="site-bg-img" src="/images/entrance-bg.webp" alt="" fill sizes="100vw" />
+        <div className="site-bg-img" />
       </div>
 
       <header className="topbar">

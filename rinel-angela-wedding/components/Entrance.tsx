@@ -107,7 +107,7 @@ export default function Entrance() {
     <>
     {showEntrance && (
     <section className="entrance" data-stage={stage} aria-label="Wedding invitation">
-      <Image className="entrance-bg" src="/images/entrance-bg.webp" alt="" fill priority sizes="100vw" />
+      <div className="entrance-bg" aria-hidden />
 
       <div
         className="zoomer"
