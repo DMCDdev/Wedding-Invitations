@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Site from "./Site";
 
 type Stage = "closed" | "band-off" | "open" | "expanding" | "expanded";
-type Insets = { top: number; left: number; right: number; bottom: number };
+type Zoom = { k: number; dx: number; dy: number };
 
 const STATUS: Record<Stage, string> = {
   closed: "Invitation sealed. Press the band to open it.",
@@ -36,8 +36,9 @@ function Front() {
 
 export default function Entrance() {
   const [stage, setStage] = useState<Stage>("closed");
-  const [insets, setInsets] = useState<Insets | null>(null);
-  const [grow, setGrow] = useState(false);
+  const [zoom, setZoom] = useState<Zoom | null>(null);
+  const [zoomed, setZoomed] = useState(false);
+  const [siteOn, setSiteOn] = useState(false);
   const innerRef = useRef<HTMLDivElement>(null);
 
   // band slides off, then the doors open
@@ -47,21 +48,24 @@ export default function Entrance() {
     return () => clearTimeout(t);
   }, [stage]);
 
-  // the paper grows to fill the screen, then the page takes over
+  // camera zooms into the paper, the page fades in underneath, then takes over
   useEffect(() => {
     if (stage !== "expanding") return;
+    const quick = reduced();
     let r2 = 0;
     const r1 = requestAnimationFrame(() => {
-      r2 = requestAnimationFrame(() => setGrow(true));
+      r2 = requestAnimationFrame(() => setZoomed(true));
     });
-    const t = setTimeout(() => {
+    const t1 = setTimeout(() => setSiteOn(true), quick ? 0 : 1100);
+    const t2 = setTimeout(() => {
       setStage("expanded");
       window.scrollTo(0, 0);
-    }, reduced() ? 0 : 1100);
+    }, quick ? 0 : 1800);
     return () => {
       cancelAnimationFrame(r1);
       cancelAnimationFrame(r2);
-      clearTimeout(t);
+      clearTimeout(t1);
+      clearTimeout(t2);
     };
   }, [stage]);
 
@@ -83,23 +87,31 @@ export default function Entrance() {
     const el = innerRef.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    setInsets({
-      top: r.top,
-      left: r.left,
-      right: document.documentElement.clientWidth - r.right,
-      bottom: window.innerHeight - r.bottom,
+    const vw = document.documentElement.clientWidth;
+    const vh = window.innerHeight;
+    setZoom({
+      k: Math.min(vw / r.width, vh / r.height),
+      dx: vw / 2 - (r.left + r.width / 2),
+      dy: vh / 2 - (r.top + r.height / 2),
     });
     setStage("expanding");
   }
 
-  if (stage === "expanded") return <Site />;
-
   const opened = stage === "open" || stage === "expanding";
 
+  const showEntrance = stage !== "expanded";
+  const showSite = stage === "expanding" || stage === "expanded";
+
   return (
+    <>
+    {showEntrance && (
     <section className="entrance" data-stage={stage} aria-label="Wedding invitation">
       <Image className="entrance-bg" src="/images/entrance-bg.webp" alt="" fill priority sizes="100vw" />
 
+      <div
+        className="zoomer"
+        style={zoomed && zoom ? { transform: `scale(${zoom.k}) translate(${zoom.dx}px, ${zoom.dy}px)` } : undefined}
+      >
       <div className="card" data-stage={stage} data-open={opened}>
         <div className="base" />
 
@@ -136,16 +148,17 @@ export default function Entrance() {
           <Image className="seal" src="/images/wax-seal.png" alt="" width={480} height={480} />
         </button>
       </div>
-
-      {stage === "expanding" && insets && (
-        <div
-          className="sheet-grow"
-          aria-hidden
-          style={grow ? { top: 0, left: 0, right: 0, bottom: 0 } : insets}
-        />
-      )}
+      </div>
 
       <p className="sr-only" role="status" aria-live="polite">{STATUS[stage]}</p>
     </section>
+    )}
+
+    {showSite && (
+      <div className={stage === "expanded" ? "site-live" : siteOn ? "site-fade on" : "site-fade"}>
+        <Site />
+      </div>
+    )}
+    </>
   );
 }

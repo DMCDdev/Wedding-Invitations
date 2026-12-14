@@ -74,7 +74,6 @@ body {
   display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%;
   transition: opacity 0.3s;
 }
-.card[data-stage="expanding"] .paper-copy { opacity: 0; }
 .inner-crest { width: 27cqw; height: auto; opacity: 0.85; }
 .inner-names {
   margin: 5cqw 0 0; font-family: var(--font-serif), serif; font-weight: 600;
@@ -150,14 +149,18 @@ body {
 .band:hover .seal { scale: 1.05; }
 .card:not([data-stage="closed"]) .band { transform: translateY(400%) rotate(-3deg); opacity: 0; pointer-events: none; }
 
-/* the paper grows from the card to the full screen */
-.sheet-grow {
-  position: fixed; z-index: 20; pointer-events: none;
-  background: var(--grain), var(--sheet);
-  box-shadow: 0 1.4rem 3rem rgba(60, 45, 30, 0.2);
-  transition: top 1s cubic-bezier(0.5, 0, 0.2, 1), left 1s cubic-bezier(0.5, 0, 0.2, 1),
-    right 1s cubic-bezier(0.5, 0, 0.2, 1), bottom 1s cubic-bezier(0.5, 0, 0.2, 1);
+/* camera zoom: the whole scene scales toward the paper */
+.zoomer {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  transform-origin: 50% 50%;
+  transition: transform 1.6s cubic-bezier(0.5, 0, 0.2, 1);
 }
+.entrance[data-stage="expanding"] .entrance-bg { transform: scale(1.35); }
+.site-fade {
+  position: fixed; inset: 0; z-index: 30; overflow: hidden; opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.site-fade.on { opacity: 1; }
 
 /* ---------- Expanded site ---------- */
 .topbar {
@@ -190,7 +193,6 @@ body {
 }
 .hero-inner {
   display: flex; flex-direction: column; align-items: center; max-width: 36rem;
-  animation: fade 1s both;
 }
 .hero-crest { width: clamp(110px, 16vw, 160px); height: auto; opacity: 0.85; }
 .hero-names {
@@ -238,6 +240,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .card, .door, .band, .inner, .seal, .sheet-grow, .paper-copy, .entrance-bg { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .card, .door, .band, .inner, .seal, .zoomer, .site-fade, .paper-copy, .entrance-bg { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .topbar, .hero-inner { animation: none; }
 }
