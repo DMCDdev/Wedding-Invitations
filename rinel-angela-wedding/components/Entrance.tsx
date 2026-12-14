@@ -57,11 +57,11 @@ export default function Entrance() {
     const r1 = requestAnimationFrame(() => {
       r2 = requestAnimationFrame(() => setZoomed(true));
     });
-    const t1 = setTimeout(() => setSiteOn(true), quick ? 0 : 1500);
+    const t1 = setTimeout(() => setSiteOn(true), quick ? 0 : 1300);
     const t2 = setTimeout(() => {
       setStage("expanded");
       window.scrollTo(0, 0);
-    }, quick ? 0 : 2000);
+    }, quick ? 0 : 2200);
     return () => {
       cancelAnimationFrame(r1);
       cancelAnimationFrame(r2);

@@ -167,7 +167,7 @@ body {
 .card[data-stage="expanding"] .doors { opacity: 0; transition: opacity 0.9s 0.2s; }
 .site-fade {
   position: fixed; inset: 0; z-index: 30; overflow: hidden; opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.8s ease;
 }
 .site-fade.on { opacity: 1; }
 
@@ -197,7 +197,7 @@ body {
 /* The page is the paper itself: same width, same unit, over the same linen as the zoom. */
 /* the linen is only there for the zoom; once it settles it fades to plain paper */
 .site-bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; background: var(--grain), var(--sheet); }
-.site-bg-img { object-fit: cover; object-position: 50% 50%; transform: scale(1.35); animation: fade-out 1s 2.2s both; }
+.site-bg-img { object-fit: cover; object-position: 50% 50%; transform: scale(1.35); animation: fade-out 0.8s 2.2s both; }
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes ring-out { to { box-shadow: 0 0 0 0 transparent; } }
 
@@ -211,18 +211,18 @@ body {
   container-type: inline-size; display: grid; place-items: center;
   background: var(--grain), var(--sheet);
   box-shadow: 0 0 0 calc(0.4 * var(--col) / 94) var(--paper-deep);
-  animation: ring-out 1s 2.2s both;
+  animation: ring-out 0.8s 2.2s both;
 }
 .hero-pad { width: 100%; padding: 0 calc(6 * var(--u)); }
 
-.countdown { display: flex; gap: calc(4 * var(--u)); animation: fade 0.7s 1.3s both; }
+.countdown { display: flex; gap: calc(4 * var(--u)); animation: fade 0.8s 1.3s both; }
 .unit { display: flex; flex-direction: column; align-items: center; min-width: calc(10 * var(--u)); }
 .num {
   font-family: var(--font-serif), serif; font-weight: 600; font-variant-numeric: tabular-nums;
   font-size: calc(5.6 * var(--u)); line-height: 1.1;
 }
 .lbl { margin-top: calc(0.6 * var(--u)); font-size: max(10px, calc(2.4 * var(--u))); letter-spacing: 0.08em; }
-.countdown-done { margin: 0; font-family: var(--font-serif), serif; font-size: calc(5 * var(--u)); animation: fade 0.7s 1.3s both; }
+.countdown-done { margin: 0; font-family: var(--font-serif), serif; font-size: calc(5 * var(--u)); animation: fade 0.8s 1.3s both; }
 
 .block {
   background: var(--grain), var(--sheet); position: relative;
