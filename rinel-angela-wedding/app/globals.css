@@ -196,8 +196,11 @@ body {
 .topbar a:focus-visible { outline: 2px solid #5b4a33; outline-offset: 2px; }
 
 /* The page is the paper itself: same width, same unit, over the same linen as the zoom. */
-.site-bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; }
-.site-bg-img { object-fit: cover; object-position: 50% 50%; transform: scale(1.35); }
+/* the linen is only there for the zoom; once it settles it fades to plain paper */
+.site-bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; background: var(--grain), var(--sheet); }
+.site-bg-img { object-fit: cover; object-position: 50% 50%; transform: scale(1.35); animation: fade-out 1s 2.2s both; }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes ring-out { to { box-shadow: 0 0 0 0 transparent; } }
 
 .paper-page {
   --col: min(100vw, calc(100svh * 0.736));
@@ -207,6 +210,7 @@ body {
   margin: max(0px, calc((100svh - var(--col) / 0.736) / 2)) auto 0;
   background: var(--grain), var(--sheet);
   box-shadow: 0 0 0 calc(0.4 * var(--col) / 94) var(--paper-deep);
+  animation: ring-out 1s 2.2s both;
 }
 .hero { height: calc(var(--col) / 0.736); display: grid; place-items: center; scroll-margin-top: 0; }
 .hero-pad { width: 100%; padding: 0 calc(6 * var(--u)); }
@@ -246,4 +250,6 @@ body {
   html { scroll-behavior: auto; }
   .card, .door, .band, .inner, .seal, .zoomer, .site-fade, .paper-copy, .entrance-bg { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .topbar, .countdown, .countdown-done { animation: none; }
+  .site-bg-img { animation: none; opacity: 0; }
+  .paper-page { animation: none; box-shadow: none; }
 }
