@@ -12,7 +12,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--paper);
+  background: #fff;
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
@@ -30,7 +30,13 @@ body {
   overflow: hidden;
   isolation: isolate;
 }
-.entrance-bg { object-fit: cover; z-index: -1; }
+.entrance-bg { object-fit: cover; object-position: 50% 30%; z-index: -1; }
+/* fades the photo into the white section below */
+.entrance::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 18%; z-index: -1;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+  pointer-events: none;
+}
 
 .card {
   --w: clamp(240px, min(30vw, 62svh), 420px);
@@ -141,7 +147,7 @@ body {
 /* ---------- Next section placeholder ---------- */
 .invitation {
   min-height: 100svh; display: grid; place-content: center; gap: 0.5rem;
-  padding: 4rem 1.5rem; text-align: center; font-family: var(--font-serif), serif;
+  background: #fff; scroll-margin-top: 0; padding: 4rem 1.5rem; text-align: center; font-family: var(--font-serif), serif;
 }
 .invitation h2 { margin: 0; font-size: 2rem; font-weight: 600; }
 .invitation p { margin: 0; }

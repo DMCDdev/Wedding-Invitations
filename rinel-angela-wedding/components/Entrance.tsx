@@ -54,7 +54,7 @@ export default function Entrance() {
           <Image className="inner-crest" src="/images/crest.png" alt="" width={374} height={312} />
           <p className="inner-names">Rinel &amp; Angela Kate</p>
           <p className="inner-date">01.23.2027</p>
-          <a className="enter" href="#invitation" tabIndex={stage === "open" ? 0 : -1}>
+          <a className="enter" href={"#r&a-invitation"} tabIndex={stage === "open" ? 0 : -1}>
             View invitation
           </a>
         </div>

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "You are invited to celebrate the wedding of Rinel and Angela Kate.",
 };
 
-export const viewport: Viewport = { themeColor: "#f3f0e9", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
