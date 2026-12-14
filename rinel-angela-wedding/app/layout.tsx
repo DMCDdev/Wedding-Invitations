@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Source_Serif_4, Dancing_Script, DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const serif = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-serif" });
+const serif = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600"], style: ["normal", "italic"], variable: "--font-serif" });
 const script = Dancing_Script({ subsets: ["latin"], weight: ["500"], variable: "--font-script" });
 const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-sans" });
 

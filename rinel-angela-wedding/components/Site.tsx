@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Calendar from "./Calendar";
 import PaperCopy from "./PaperCopy";
 
 const HOME = "r&a-invitation";
@@ -79,12 +80,31 @@ export default function Site() {
           </div>
         </section>
 
-        {LINKS.slice(1).map((l) => (
-          <section key={l.id} id={l.id} className="block">
-            <h2>{l.label}</h2>
-            <p>More content coming soon.</p>
-          </section>
-        ))}
+        <Calendar />
+
+        {LINKS.slice(1).map((l) =>
+          l.id === "our-story" ? (
+            <section key={l.id} id={l.id} className="block story" aria-label="Our Story">
+              <h2>The Beginning of Forever</h2>
+              <p className="story-lead">
+                Some beginnings are beautiful, but the ones that lead to forever are truly special.
+              </p>
+              <p>
+                With grateful hearts and surrounded by the love of our family and friends, we invite you to
+                celebrate the beginning of our new chapter together.
+              </p>
+              <p>
+                As we exchange our vows and promise a lifetime of love and commitment, your presence will make
+                this day even more meaningful.
+              </p>
+            </section>
+          ) : (
+            <section key={l.id} id={l.id} className="block">
+              <h2>{l.label}</h2>
+              <p>More content coming soon.</p>
+            </section>
+          ),
+        )}
       </main>
     </>
   );

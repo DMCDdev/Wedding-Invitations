@@ -232,6 +232,41 @@ body {
 .block h2 { margin: 0; font-size: 2rem; font-weight: 600; }
 .block p { margin: 0; }
 
+/* calendar */
+.calendar {
+  position: relative; background: var(--grain), var(--sheet); border-top: 1px solid var(--paper-deep);
+  padding: 4rem 1.5rem 5rem; display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.cal-month { margin: 0 0 1.4rem; font-family: var(--font-script), cursive; font-weight: 500; font-size: clamp(2.2rem, 6vw, 3rem); }
+.cal { width: min(100%, 22rem); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cal th { padding-bottom: 0.7rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; }
+.cal td { height: 2.5rem; padding: 0.15rem 0; font-size: 0.98rem; }
+.mark {
+  display: inline-grid; place-items: center; width: 2.3rem; height: 2.3rem;
+  border: 1px solid var(--ink); border-radius: 50%;
+}
+.cal-when { margin: 1.5rem 0 0; font-family: var(--font-serif), serif; font-size: 1.05rem; }
+.cal-add { position: relative; margin-top: 1.6rem; }
+.cal-btn {
+  font: inherit; font-size: 0.92rem; color: var(--ink); background: transparent; cursor: pointer;
+  border: 1px solid var(--ink); padding: 0.75rem 1.7rem; transition: background 0.2s, color 0.2s;
+}
+.cal-btn:hover, .cal-btn[aria-expanded="true"] { background: var(--ink); color: var(--sheet); }
+.cal-btn:focus-visible, .cal-menu a:focus-visible { outline: 2px solid #5b4a33; outline-offset: 2px; }
+.cal-menu {
+  position: absolute; top: calc(100% + 0.4rem); left: 50%; translate: -50% 0; z-index: 5; margin: 0; padding: 0.3rem 0;
+  min-width: 100%; list-style: none; background: var(--sheet); border: 1px solid var(--paper-deep);
+  box-shadow: 0 0.8rem 2rem rgba(60, 45, 30, 0.18); text-align: left; white-space: nowrap;
+}
+.cal-menu a { display: block; padding: 0.7rem 1.3rem; font-size: 0.92rem; color: var(--ink); text-decoration: none; }
+.cal-menu a:hover { background: var(--paper-deep); }
+
+/* our story */
+.block.story { justify-items: center; gap: 1.4rem; }
+.story h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.15; text-wrap: balance; }
+.story p { max-width: 34rem; font-size: clamp(1.05rem, 2vw, 1.2rem); line-height: 1.75; text-wrap: pretty; }
+.story-lead { font-style: italic; font-size: clamp(1.15rem, 2.3vw, 1.35rem) !important; }
+
 @media (min-width: 641px) {
   /* shift left so the "You're Invited!" envelope stays visible */
   .card { translate: -3.5vw 0; }
