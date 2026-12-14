@@ -178,7 +178,6 @@ body {
   padding: 0 clamp(1rem, 4vw, 3rem);
   background: rgba(248, 245, 238, 0.92); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--paper-deep);
-  animation: fade 0.8s 1.3s both;
 }
 .topbar nav { min-width: 0; }
 .topbar ul {
@@ -197,7 +196,7 @@ body {
 /* The page is the paper itself: same width, same unit, over the same linen as the zoom. */
 /* the linen is only there for the zoom; once it settles it fades to plain paper */
 .site-bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; background: var(--grain), var(--sheet); }
-.site-bg-img { object-fit: cover; object-position: 50% 50%; transform: scale(1.35); animation: fade-out 0.8s 2.2s both; }
+.site-bg-img { object-fit: cover; object-position: 50% 50%; transform: scale(1.35); animation: fade-out 0.8s 1.3s both; }
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes ring-out { to { box-shadow: 0 0 0 0 transparent; } }
 
@@ -211,7 +210,7 @@ body {
   container-type: inline-size; display: grid; place-items: center;
   background: var(--grain), var(--sheet);
   box-shadow: 0 0 0 calc(0.4 * var(--col) / 94) var(--paper-deep);
-  animation: ring-out 0.8s 2.2s both;
+  animation: ring-out 0.8s 1.3s both;
 }
 .hero-pad { width: 100%; padding: 0 calc(6 * var(--u)); }
 
