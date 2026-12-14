@@ -72,8 +72,10 @@ export default function Site() {
 
       <main className="paper-page">
         <section id={HOME} className="hero">
-          <div className="hero-pad">
-            <PaperCopy asH1 slot={<Countdown />} />
+          <div className="hero-col">
+            <div className="hero-pad">
+              <PaperCopy asH1 slot={<Countdown />} />
+            </div>
           </div>
         </section>
 

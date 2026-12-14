@@ -173,8 +173,7 @@ body {
 
 /* ---------- Expanded site ---------- */
 .topbar {
-  position: fixed; top: 0; left: 0; right: 0; margin: 0 auto; width: min(100%, calc(100svh * 0.736));
-  z-index: 10; height: var(--nav-h);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10; height: var(--nav-h);
   display: flex; align-items: center; justify-content: center;
   padding: 0 clamp(1rem, 4vw, 3rem);
   background: rgba(248, 245, 238, 0.92); backdrop-filter: blur(8px);
@@ -184,7 +183,7 @@ body {
 .topbar nav { min-width: 0; }
 .topbar ul {
   display: flex; gap: clamp(1rem, 2.4vw, 2.2rem); margin: 0; padding: 0; list-style: none;
-  overflow-x: auto; scrollbar-width: none;
+  scrollbar-width: none;
 }
 .topbar li:first-child { margin-left: auto; }
 .topbar li:last-child { margin-right: auto; }
@@ -202,17 +201,18 @@ body {
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes ring-out { to { box-shadow: 0 0 0 0 transparent; } }
 
-.paper-page {
+.paper-page { position: relative; z-index: 1; }
+.hero { min-height: 100svh; display: grid; place-items: center; scroll-margin-top: 0; }
+/* same size as the zoomed paper, so its content looks identical; the page around it is not limited */
+.hero-col {
   --col: min(100vw, calc(100svh * 0.736));
-  --u: calc(1cqw * 1.0638); /* the paper is 94% of the card, so 1 card-unit = 1/94 of the column */
-  position: relative; z-index: 1; container-type: inline-size;
-  width: min(100%, calc(100svh * 0.736));
-  margin: max(0px, calc((100svh - var(--col) / 0.736) / 2)) auto 0;
+  --u: calc(1cqw * 1.0638); /* the paper is 94% of the card, so 1 card-unit = 1/94 of this width */
+  width: min(100%, calc(100svh * 0.736)); height: calc(var(--col) / 0.736);
+  container-type: inline-size; display: grid; place-items: center;
   background: var(--grain), var(--sheet);
   box-shadow: 0 0 0 calc(0.4 * var(--col) / 94) var(--paper-deep);
   animation: ring-out 1s 2.2s both;
 }
-.hero { height: calc(var(--col) / 0.736); display: grid; place-items: center; scroll-margin-top: 0; }
 .hero-pad { width: 100%; padding: 0 calc(6 * var(--u)); }
 
 .countdown { display: flex; gap: calc(4 * var(--u)); animation: fade 0.7s 1.3s both; }
@@ -225,6 +225,7 @@ body {
 .countdown-done { margin: 0; font-family: var(--font-serif), serif; font-size: calc(5 * var(--u)); animation: fade 0.7s 1.3s both; }
 
 .block {
+  background: var(--grain), var(--sheet); position: relative;
   min-height: 60svh; display: grid; place-content: center; gap: 0.5rem; text-align: center;
   padding: 5rem 1.5rem; scroll-margin-top: var(--nav-h);
   border-top: 1px solid var(--paper-deep); font-family: var(--font-serif), serif;
@@ -242,6 +243,7 @@ body {
   .card { --w: min(70vw, 56svh); --angle: 130deg; }
   .card:not([data-stage="closed"]) { transform: scale(0.78); }
   .topbar { padding: 0 1rem; }
+  .topbar ul { overflow-x: auto; }
   .topbar ul { gap: 1rem; }
   .topbar a { font-size: 0.8rem; }
 }
@@ -251,5 +253,5 @@ body {
   .card, .door, .band, .inner, .seal, .zoomer, .site-fade, .paper-copy, .entrance-bg { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .topbar, .countdown, .countdown-done { animation: none; }
   .site-bg-img { animation: none; opacity: 0; }
-  .paper-page { animation: none; box-shadow: none; }
+  .hero-col { animation: none; box-shadow: none; }
 }
