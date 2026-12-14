@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import PaperCopy from "./PaperCopy";
 import Site from "./Site";
 
 type Stage = "closed" | "band-off" | "open" | "expanding" | "expanded";
@@ -56,11 +57,11 @@ export default function Entrance() {
     const r1 = requestAnimationFrame(() => {
       r2 = requestAnimationFrame(() => setZoomed(true));
     });
-    const t1 = setTimeout(() => setSiteOn(true), quick ? 0 : 1100);
+    const t1 = setTimeout(() => setSiteOn(true), quick ? 0 : 1500);
     const t2 = setTimeout(() => {
       setStage("expanded");
       window.scrollTo(0, 0);
-    }, quick ? 0 : 1800);
+    }, quick ? 0 : 2000);
     return () => {
       cancelAnimationFrame(r1);
       cancelAnimationFrame(r2);
@@ -116,15 +117,7 @@ export default function Entrance() {
         <div className="base" />
 
         <div className="inner" ref={innerRef} aria-hidden={stage !== "open"}>
-          <div className="paper-copy">
-            <Image className="inner-crest" src="/images/crest.png" alt="" width={374} height={312} />
-            <p className="inner-names">Rinel &amp; Angela Kate</p>
-            <p className="inner-text">
-              Together with their families, invite you to celebrate the beginning of their forever.
-            </p>
-            <p className="inner-save">SAVE THE DATE</p>
-            <p className="inner-date">January 23, 2027 @ 9:00 AM</p>
-          </div>
+          <PaperCopy />
         </div>
 
         <div className="doors">

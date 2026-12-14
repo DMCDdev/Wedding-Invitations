@@ -12,7 +12,11 @@ export default function PaperCopy({ slot, asH1 = false }: { slot?: ReactNode; as
       <div className="inner-text">
         <p>Together with their families</p>
         <span className="rule" aria-hidden />
-        <p>invite you to celebrate the beginning of their forever.</p>
+        <p>
+          invite you to celebrate
+          <br />
+          the beginning of their forever.
+        </p>
       </div>
       <p className="inner-save">SAVE THE DATE</p>
       <p className="inner-date">January 23, 2027 @ 9:00 AM</p>

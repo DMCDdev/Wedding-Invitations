@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import PaperCopy from "./PaperCopy";
 
 const HOME = "r&a-invitation";
@@ -53,6 +54,10 @@ function Countdown() {
 export default function Site() {
   return (
     <>
+      <div className="site-bg" aria-hidden>
+        <Image className="site-bg-img" src="/images/entrance-bg.webp" alt="" fill sizes="100vw" />
+      </div>
+
       <header className="topbar">
         <nav aria-label="Main">
           <ul>
@@ -65,12 +70,10 @@ export default function Site() {
         </nav>
       </header>
 
-      <main>
+      <main className="paper-page">
         <section id={HOME} className="hero">
-          <div className="hero-col">
-            <div className="hero-pad">
-              <PaperCopy asH1 slot={<Countdown />} />
-            </div>
+          <div className="hero-pad">
+            <PaperCopy asH1 slot={<Countdown />} />
           </div>
         </section>
 

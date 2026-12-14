@@ -18,6 +18,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
+  text-rendering: geometricPrecision; /* text scales linearly, so the zoomed paper and the page match */
 }
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -77,13 +78,13 @@ body {
 .inner-crest { width: calc(27 * var(--u)); height: auto; opacity: 0.85; }
 .inner-names {
   margin: calc(5 * var(--u)) 0 0; font-family: var(--font-serif), serif; font-weight: 600;
-  font-size: calc(6.2 * var(--u)); line-height: 1.2; text-transform: uppercase; text-wrap: balance;
+  font-size: calc(6 * var(--u)); line-height: 1.2; text-transform: uppercase; white-space: nowrap;
 }
 .inner-text {
   margin: calc(4.5 * var(--u)) 0 0; max-width: calc(62 * var(--u)); font-family: var(--font-serif), serif;
   font-size: calc(3.7 * var(--u)); line-height: 1.5; text-wrap: balance;
 }
-.inner-text p { margin: 0; text-wrap: balance; }
+.inner-text p { margin: 0; white-space: nowrap; }
 .rule { display: block; width: calc(14 * var(--u)); height: 1px; margin: calc(2.4 * var(--u)) auto; background: var(--seam); }
 .inner-save { margin: calc(6 * var(--u)) 0 0; font-size: calc(3 * var(--u)); font-weight: 500; letter-spacing: 0.22em; }
 .inner-date { margin: calc(1.5 * var(--u)) 0 0; font-size: calc(4.2 * var(--u)); font-weight: 500; }
@@ -158,16 +159,22 @@ body {
   transform-origin: 50% 50%;
   transition: transform 1.6s cubic-bezier(0.5, 0, 0.2, 1);
 }
-.entrance[data-stage="expanding"] .entrance-bg { transform: scale(1.35); }
+.entrance[data-stage="expanding"] .entrance-bg {
+  transform: scale(1.35); transition: transform 1.6s cubic-bezier(0.5, 0, 0.2, 1);
+}
+/* the paper lifts out of its folder: frame and doors fade so only the paper remains */
+.card[data-stage="expanding"] .base { opacity: 0; transition: opacity 0.4s; }
+.card[data-stage="expanding"] .doors { opacity: 0; transition: opacity 0.9s 0.2s; }
 .site-fade {
   position: fixed; inset: 0; z-index: 30; overflow: hidden; opacity: 0;
-  transition: opacity 0.6s ease;
+  transition: opacity 0.45s ease;
 }
 .site-fade.on { opacity: 1; }
 
 /* ---------- Expanded site ---------- */
 .topbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 10; height: var(--nav-h);
+  position: fixed; top: 0; left: 0; right: 0; margin: 0 auto; width: min(100%, calc(100svh * 0.736));
+  z-index: 10; height: var(--nav-h);
   display: flex; align-items: center; justify-content: center;
   padding: 0 clamp(1rem, 4vw, 3rem);
   background: rgba(248, 245, 238, 0.92); backdrop-filter: blur(8px);
@@ -188,16 +195,21 @@ body {
 .topbar a:hover { text-decoration: underline; text-underline-offset: 0.35em; }
 .topbar a:focus-visible { outline: 2px solid #5b4a33; outline-offset: 2px; }
 
-/* the page's first screen is the zoomed paper: same column width, same units */
-.hero {
-  min-height: 100svh; display: grid; place-items: center; scroll-margin-top: 0;
-  background: var(--grain), var(--sheet);
-}
-.hero-col {
+/* The page is the paper itself: same width, same unit, over the same linen as the zoom. */
+.site-bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; }
+.site-bg-img { object-fit: cover; object-position: 50% 50%; transform: scale(1.35); }
+
+.paper-page {
+  --col: min(100vw, calc(100svh * 0.736));
   --u: calc(1cqw * 1.0638); /* the paper is 94% of the card, so 1 card-unit = 1/94 of the column */
-  width: min(100%, calc(100svh * 0.736)); container-type: inline-size;
+  position: relative; z-index: 1; container-type: inline-size;
+  width: min(100%, calc(100svh * 0.736));
+  margin: max(0px, calc((100svh - var(--col) / 0.736) / 2)) auto 0;
+  background: var(--grain), var(--sheet);
+  box-shadow: 0 0 0 calc(0.4 * var(--col) / 94) var(--paper-deep);
 }
-.hero-pad { padding: 0 calc(6 * var(--u)); }
+.hero { height: calc(var(--col) / 0.736); display: grid; place-items: center; scroll-margin-top: 0; }
+.hero-pad { width: 100%; padding: 0 calc(6 * var(--u)); }
 
 .countdown { display: flex; gap: calc(4 * var(--u)); animation: fade 0.7s 1.3s both; }
 .unit { display: flex; flex-direction: column; align-items: center; min-width: calc(10 * var(--u)); }
@@ -222,7 +234,7 @@ body {
 }
 
 @media (max-width: 640px) {
-  .entrance-bg { object-position: 68% 50%; }
+  .entrance-bg, .site-bg-img { object-position: 68% 50%; }
   .card { --w: min(70vw, 56svh); --angle: 130deg; }
   .card:not([data-stage="closed"]) { transform: scale(0.78); }
   .topbar { padding: 0 1rem; }
