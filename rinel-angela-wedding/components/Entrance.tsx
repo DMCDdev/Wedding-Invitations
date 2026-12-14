@@ -10,7 +10,7 @@ type Insets = { top: number; left: number; right: number; bottom: number };
 const STATUS: Record<Stage, string> = {
   closed: "Invitation sealed. Press the band to open it.",
   "band-off": "Band removed.",
-  open: "Invitation opened. Press Click to Expand to continue.",
+  open: "Invitation opened.",
   expanding: "Opening the invitation.",
   expanded: "",
 };
@@ -65,6 +65,14 @@ export default function Entrance() {
     };
   }, [stage]);
 
+  // once the doors are open, the paper expands by itself
+  useEffect(() => {
+    if (stage !== "open") return;
+    const t = setTimeout(expand, reduced() ? 0 : 1700);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage]);
+
   // no scrolling until the invitation is expanded
   useEffect(() => {
     document.documentElement.classList.toggle("locked", stage !== "expanded");
@@ -89,7 +97,7 @@ export default function Entrance() {
   const opened = stage === "open" || stage === "expanding";
 
   return (
-    <section className="entrance" aria-label="Wedding invitation">
+    <section className="entrance" data-stage={stage} aria-label="Wedding invitation">
       <Image className="entrance-bg" src="/images/entrance-bg.webp" alt="" fill priority sizes="100vw" />
 
       <div className="card" data-stage={stage} data-open={opened}>
@@ -104,9 +112,6 @@ export default function Entrance() {
             </p>
             <p className="inner-save">SAVE THE DATE</p>
             <p className="inner-date">January 23, 2027 @ 9:00 AM</p>
-            <button type="button" className="expand" tabIndex={stage === "open" ? 0 : -1} onClick={expand}>
-              Click to Expand
-            </button>
           </div>
         </div>
 

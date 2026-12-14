@@ -34,7 +34,12 @@ body {
   overflow: hidden;
   isolation: isolate;
 }
-.entrance-bg { object-fit: cover; object-position: 50% 50%; z-index: -1; }
+.entrance-bg {
+  object-fit: cover; object-position: 50% 50%; z-index: -1;
+  transform: scale(1.12); transition: transform 1.8s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+/* camera pulls back once the seal is tapped */
+.entrance:not([data-stage="closed"]) .entrance-bg { transform: scale(1); }
 
 .card {
   --w: clamp(240px, min(30vw, 62svh), 420px);
@@ -45,7 +50,7 @@ body {
   container-type: inline-size;
   transition: transform 1.2s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
-.card[data-open="true"] { transform: scale(1.06); }
+.card:not([data-stage="closed"]) { transform: scale(0.92); }
 
 .base {
   position: absolute; inset: 0;
@@ -81,13 +86,7 @@ body {
 }
 .inner-save { margin: 6cqw 0 0; font-size: 3cqw; font-weight: 500; letter-spacing: 0.22em; }
 .inner-date { margin: 1.5cqw 0 0; font-size: 4.2cqw; font-weight: 500; }
-.expand {
-  margin-top: 7cqw; font: inherit; font-size: 3.8cqw; color: var(--ink); background: transparent;
-  border: 1px solid var(--ink); padding: 2.4cqw 6cqw; cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-.expand:hover { background: var(--ink); color: var(--paper); }
-.expand:focus-visible, .band:focus-visible { outline: 0.6cqw solid #5b4a33; outline-offset: 0.8cqw; }
+.band:focus-visible { outline: 0.6cqw solid #5b4a33; outline-offset: 0.8cqw; }
 
 /* gatefold doors */
 .doors { position: absolute; inset: 0; perspective: 1600px; pointer-events: none; }
@@ -230,7 +229,7 @@ body {
 @media (max-width: 640px) {
   .entrance-bg { object-position: 68% 50%; }
   .card { --w: min(70vw, 56svh); --angle: 130deg; }
-  .card[data-open="true"] { transform: scale(0.78); }
+  .card:not([data-stage="closed"]) { transform: scale(0.78); }
   .brand { display: none; }
   .topbar { justify-content: center; padding: 0 1rem; }
   .topbar ul { gap: 1rem; }
@@ -239,6 +238,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .card, .door, .band, .inner, .seal, .sheet-grow, .paper-copy { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .card, .door, .band, .inner, .seal, .sheet-grow, .paper-copy, .entrance-bg { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .topbar, .hero-inner { animation: none; }
 }
