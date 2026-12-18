@@ -7,7 +7,7 @@ export default function PaperCopy({ slot, asH1 = false }: { slot?: ReactNode; as
   const Name = asH1 ? "h1" : "p";
   return (
     <div className="paper-copy">
-      <Image className="inner-crest" src="/images/crest.png" alt="" width={374} height={312} />
+      <Image className="inner-crest" src="/images/crest.png" alt="" width={661} height={621} />
       <Name className="inner-names">Rinel &amp; Angela Kate</Name>
       <div className="inner-text">
         <p>Together with their families</p>

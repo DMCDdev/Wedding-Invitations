@@ -22,7 +22,7 @@ function Front() {
   return (
     <>
       <div className="cover-top">
-        <Image className="crest" src="/images/crest.png" alt="" width={374} height={312} priority />
+        <Image className="crest" src="/images/crest.png" alt="" width={661} height={621} priority />
         <p className="names">
           <span>Rinel</span>
           <span className="amp">&amp;</span>
