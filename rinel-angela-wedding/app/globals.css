@@ -264,6 +264,31 @@ body {
 .cal-menu a { display: block; padding: 0.7rem 1.3rem; font-size: 0.92rem; color: var(--ink); text-decoration: none; }
 .cal-menu a:hover { background: var(--paper-deep); }
 
+/* details & entourage */
+.detail {
+  position: relative; background: var(--grain), var(--sheet); border-top: 1px solid var(--paper-deep);
+  padding: 5rem 1.5rem; text-align: center; display: flex; flex-direction: column; align-items: center;
+  scroll-margin-top: var(--nav-h);
+}
+.details { scroll-margin-top: var(--nav-h); }
+.detail h2 { margin: 0 0 1.4rem; font-family: var(--font-serif), serif; font-weight: 600; font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.15; }
+.dress-text { max-width: 34rem; margin: 0; font-size: 0.82rem; letter-spacing: 0.16em; line-height: 1.9; text-wrap: balance; }
+.swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(0.6rem, 2.4vw, 1.2rem); margin: 2.2rem 0 0; padding: 0; list-style: none; }
+.swatches li { width: clamp(3.2rem, 14vw, 5rem); aspect-ratio: 1; border-radius: 50%; }
+.venue-name { margin: 0; font-family: var(--font-serif), serif; font-size: clamp(1.3rem, 3.2vw, 1.8rem); }
+.venue-place { margin: 0.5rem 0 0; font-size: 1rem; }
+.ent { width: min(100%, 56rem); display: grid; gap: 3.5rem; }
+.ent-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.5rem 3rem; align-items: start; }
+.group h3 { margin: 0 0 1.5rem; font-family: var(--font-serif), serif; font-weight: 600; font-size: 1.3rem; }
+.group .sub { margin: -1rem 0 1.5rem; font-size: 0.78rem; letter-spacing: 0.16em; }
+.roles { margin: 0; display: grid; gap: 1.3rem; }
+.role dt { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
+.role dd { margin: 0.35rem 0 0; font-family: var(--font-serif), serif; font-size: 1.02rem; line-height: 1.5; }
+.sponsors { margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem 3rem; max-width: 44rem; font-family: var(--font-serif), serif; font-size: 1.02rem; line-height: 1.5; }
+@media (max-width: 640px) {
+  .ent-cols, .sponsors { grid-template-columns: 1fr; }
+}
+
 /* our story */
 .block.story { justify-items: center; gap: 1.4rem; }
 .story h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.15; text-wrap: balance; }

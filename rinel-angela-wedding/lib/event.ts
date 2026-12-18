@@ -2,6 +2,7 @@
 // Times are Philippine time (UTC+8). The end time is a placeholder; change HOURS when the programme is set.
 export const TITLE = "Rinel & Angela Kate's Wedding";
 export const DETAILS = "Together with their families, invite you to celebrate the beginning of their forever.";
+export const LOCATION = "Our Lady of Fatima Parish, Tugas, Balangasan, Pagadian City";
 export const TZ = "Asia/Manila";
 export const HOURS = 3;
 
@@ -14,12 +15,12 @@ const enc = encodeURIComponent;
 
 export const googleUrl =
   `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(TITLE)}` +
-  `&dates=${START_LOCAL}/${END_LOCAL}&ctz=${enc(TZ)}&details=${enc(DETAILS)}`;
+  `&dates=${START_LOCAL}/${END_LOCAL}&ctz=${enc(TZ)}&details=${enc(DETAILS)}&location=${enc(LOCATION)}`;
 
 export const outlookUrl =
   `https://outlook.live.com/calendar/0/deeplink/compose?path=${enc("/calendar/action/compose")}&rru=addevent` +
   `&subject=${enc(TITLE)}&startdt=${enc("2027-01-23T09:00:00+08:00")}` +
-  `&enddt=${enc(`2027-01-23T${String(9 + HOURS).padStart(2, "0")}:00:00+08:00`)}&body=${enc(DETAILS)}`;
+  `&enddt=${enc(`2027-01-23T${String(9 + HOURS).padStart(2, "0")}:00:00+08:00`)}&body=${enc(DETAILS)}&location=${enc(LOCATION)}`;
 
 export function buildIcs() {
   return [
@@ -35,6 +36,7 @@ export function buildIcs() {
     `DTEND:${END_UTC}`,
     `SUMMARY:${TITLE}`,
     `DESCRIPTION:${DETAILS.replace(/,/g, "\\,")}`,
+    `LOCATION:${LOCATION.replace(/,/g, "\\,")}`,
     "END:VEVENT",
     "END:VCALENDAR",
     "",

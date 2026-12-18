@@ -34,7 +34,7 @@ export default function Calendar() {
   }, [open]);
 
   return (
-    <section className="calendar" aria-label="Save the date">
+    <section id="calendar" className="calendar" aria-label="Save the date">
       <h2 className="cal-month">January 2027</h2>
       <table className="cal">
         <thead>
