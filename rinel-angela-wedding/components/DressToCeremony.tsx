@@ -36,7 +36,8 @@ export default function DressToCeremony() {
       if (!el) return;
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      const raw = (vh * 0.65 - r.top) / Math.max(1, r.height * 0.62);
+      // Smoothly spans from dress code entering center to scrolling past the church doors
+      const raw = (vh * 0.55 - r.top) / Math.max(1, r.height - vh * 0.25);
       setProgress(clamp01(raw));
     };
 
@@ -66,17 +67,24 @@ export default function DressToCeremony() {
     setTilt({ x: 0, y: 0 });
   }
 
-  const guestShiftY = progress * 20;
-  const guestScale = 1 - progress * 0.04;
-  const pathDashOffset = 220 * (1 - clamp01((progress - 0.15) / 0.55));
-  const venueReveal = clamp01((progress - 0.35) / 0.45);
+  // Phase 1 (0 -> 0.45): guests walk down toward the church & path draws
+  const walkProgress = clamp01(progress / 0.45);
+  const guestShiftY = walkProgress * 56;
+  const guestScale = 1 - walkProgress * 0.18;
+  const pathDashOffset = 220 * (1 - clamp01((progress - 0.08) / 0.35));
 
-  // Depth separation: church recedes in background (slower + opposite tilt), text floats in foreground
-  const bgY = (1 - venueReveal) * 28 + tilt.y * -8;
-  const bgX = tilt.x * -10;
-  const bgScale = 0.96 + venueReveal * 0.08;
-  const fgY = (1 - venueReveal) * -14 + tilt.y * 6;
-  const fgX = tilt.x * 6;
+  // Phase 2 (0.25 -> 0.65): church comes into view with 3D perspective angle & floating text
+  const churchApproach = clamp01((progress - 0.22) / 0.38);
+  const churchAngleX = (1 - churchApproach) * 9 + tilt.y * -4;
+  const churchAngleY = tilt.x * 5;
+
+  // Phase 3 (0.62 -> 1.0): church doors swing open as you scroll down toward Entourage
+  const doorOpen = clamp01((progress - 0.6) / 0.35);
+  const doorAngle = doorOpen * 112;
+  const portalZoom = 1 + doorOpen * 0.14;
+
+  const fgY = (1 - churchApproach) * -18 + tilt.y * 7 - doorOpen * 20;
+  const fgX = tilt.x * 7;
 
   return (
     <div ref={journeyRef} className="dress-ceremony-journey">
@@ -137,7 +145,7 @@ export default function DressToCeremony() {
             strokeLinecap="round"
             style={{
               strokeDashoffset: pathDashOffset,
-              opacity: 0.25 + clamp01(progress * 1.4) * 0.55,
+              opacity: 0.25 + walkProgress * 0.6,
             }}
           />
           <circle
@@ -145,14 +153,14 @@ export default function DressToCeremony() {
             cy="136"
             r="3"
             fill="currentColor"
-            style={{ opacity: venueReveal }}
+            style={{ opacity: churchApproach }}
           />
         </svg>
         <span
           className="journey-note"
-          style={{ opacity: clamp01((progress - 0.25) / 0.35) * 0.85 }}
+          style={{ opacity: clamp01((progress - 0.14) / 0.25) * 0.85 }}
         >
-          Onward to the ceremony
+          Walking together to the ceremony
         </span>
       </div>
 
@@ -162,26 +170,9 @@ export default function DressToCeremony() {
         onPointerLeave={handlePointerLeave}
       >
         <div
-          className="ceremony-backdrop"
-          aria-hidden
-          style={{
-            opacity: 0.22 + venueReveal * 0.42,
-            transform: `translate3d(${bgX.toFixed(1)}px, ${bgY.toFixed(1)}px, 0) scale(${bgScale.toFixed(3)})`,
-          }}
-        >
-          <Image
-            className="ceremony-backdrop-img"
-            src="/images/ceremony-venue.png"
-            alt=""
-            width={1152}
-            height={864}
-          />
-        </div>
-
-        <div
           className="ceremony-foreground"
           style={{
-            opacity: 0.35 + venueReveal * 0.65,
+            opacity: 0.35 + churchApproach * 0.65,
             transform: `translate3d(${fgX.toFixed(1)}px, ${fgY.toFixed(1)}px, 0)`,
           }}
         >
@@ -189,6 +180,54 @@ export default function DressToCeremony() {
           <p className="venue-name">{CEREMONY.name}</p>
           <p className="venue-place">{CEREMONY.place}</p>
         </div>
+
+        <div
+          className="church-portal-stage"
+          style={{
+            opacity: 0.3 + churchApproach * 0.7,
+            transform: `perspective(1100px) rotateX(${churchAngleX.toFixed(2)}deg) rotateY(${churchAngleY.toFixed(2)}deg) scale(${(0.92 + churchApproach * 0.08) * portalZoom})`,
+          }}
+        >
+          <Image
+            className="church-exterior-img"
+            src="/images/ceremony-venue.png"
+            alt="Watercolor illustration of Our Lady of Fatima Parish"
+            width={1152}
+            height={864}
+          />
+
+          {/* 3D Arched Wooden Doors aligned over the parish entrance */}
+          <div className="church-doorway" aria-hidden>
+            <div
+              className="doorway-glow"
+              style={{ opacity: doorOpen }}
+            >
+              <Image
+                className="doorway-interior-peek"
+                src="/images/church-interior.png"
+                alt=""
+                width={864}
+                height={1152}
+              />
+            </div>
+            <div
+              className="church-door church-door-l"
+              style={{ transform: `rotateY(${-doorAngle.toFixed(1)}deg)` }}
+            />
+            <div
+              className="church-door church-door-r"
+              style={{ transform: `rotateY(${doorAngle.toFixed(1)}deg)` }}
+            />
+          </div>
+        </div>
+
+        <p
+          className="door-hint"
+          aria-hidden
+          style={{ opacity: clamp01((churchApproach - 0.5) * 2) * (1 - doorOpen * 0.85) }}
+        >
+          Scroll down to step inside
+        </p>
       </section>
     </div>
   );
