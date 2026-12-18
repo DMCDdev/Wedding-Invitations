@@ -296,15 +296,13 @@ body {
 /* Dress code -> ceremony venue interactive journey */
 .dress-ceremony-journey { position: relative; background: var(--grain), var(--sheet); }
 .dress-section { border-bottom: 0; padding-bottom: 2.5rem; }
-.ceremony-section { border-top: 0; padding-top: 2rem; }
 .art-stage {
   position: relative; width: min(100%, 34rem); margin: 2.2rem auto 0;
   will-change: transform, opacity;
 }
-.venue-stage { margin: 0.5rem auto 1.6rem; width: min(100%, 32rem); }
 .art-aura {
   position: absolute; inset: 12% 10% 8%; border-radius: 50%;
-  opacity: 0.24; filter: blur(40px); pointer-events: none;
+  opacity: 0.22; filter: blur(40px); pointer-events: none;
   transition: background-color 0.45s ease;
 }
 .art-img {
@@ -320,6 +318,36 @@ body {
   margin-top: 0.35rem; font-family: var(--font-script), cursive; font-size: 1.45rem;
   transition: opacity 0.2s ease;
 }
+
+/* Ceremony venue layered depth stage */
+.ceremony-depth {
+  border-top: 0; position: relative; overflow: hidden;
+  min-height: clamp(26rem, 62vw, 38rem);
+  display: grid; place-items: center;
+  padding: 4.5rem 1.5rem 5.5rem;
+  perspective: 900px;
+}
+.ceremony-backdrop {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  pointer-events: none; will-change: transform, opacity;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  -webkit-mask-image: radial-gradient(ellipse 86% 86% at 50% 54%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 86% 86% at 50% 54%, #000 58%, transparent 100%);
+}
+.ceremony-backdrop-img {
+  width: min(112%, 52rem); height: auto; display: block;
+  mix-blend-mode: multiply;
+}
+.ceremony-foreground {
+  position: relative; z-index: 2; max-width: 34rem;
+  padding: 2.4rem 2.6rem;
+  background: radial-gradient(ellipse at center, rgba(248, 245, 238, 0.92) 0%, rgba(248, 245, 238, 0.72) 55%, rgba(248, 245, 238, 0) 82%);
+  will-change: transform, opacity;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+.ceremony-foreground h2 { margin-bottom: 0.9rem; }
+.ceremony-foreground .venue-name { text-shadow: 0 1px 12px rgba(248, 245, 238, 0.95); }
+.ceremony-foreground .venue-place { text-shadow: 0 1px 10px rgba(248, 245, 238, 0.95); }
 .venue-name { margin: 0; font-family: var(--font-serif), serif; font-size: clamp(1.3rem, 3.2vw, 1.8rem); }
 .venue-place { margin: 0.5rem 0 0; font-size: 1rem; }
 .ent { width: min(100%, 56rem); display: grid; gap: 3.5rem; }
