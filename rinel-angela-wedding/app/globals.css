@@ -275,6 +275,51 @@ body {
 .dress-text { max-width: 34rem; margin: 0; font-size: 0.82rem; letter-spacing: 0.16em; line-height: 1.9; text-wrap: balance; }
 .swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(0.6rem, 2.4vw, 1.2rem); margin: 2.2rem 0 0; padding: 0; list-style: none; }
 .swatches li { width: clamp(3.2rem, 14vw, 5rem); aspect-ratio: 1; border-radius: 50%; }
+.swatch-btn {
+  display: block; width: 100%; height: 100%; border-radius: 50%; padding: 0; border: 2px solid transparent;
+  cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 0.2rem 0.6rem rgba(77, 62, 44, 0.14);
+}
+.swatch-btn:hover, .swatch-btn:focus-visible { transform: translateY(-2px) scale(1.06); }
+.swatch-btn.active {
+  border-color: var(--sheet);
+  box-shadow: 0 0 0 1.5px var(--ink), 0 0.4rem 1rem rgba(77, 62, 44, 0.22);
+  transform: scale(1.08);
+}
+.swatch-btn:focus-visible { outline: 2px solid #5b4a33; outline-offset: 4px; }
+.swatch-caption {
+  margin: 1rem 0 0; display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-serif), serif; font-style: italic; font-size: 0.98rem; color: var(--ink);
+}
+.swatch-dot { width: 0.65rem; height: 0.65rem; border-radius: 50%; border: 1px solid rgba(77, 62, 44, 0.25); }
+
+/* Dress code -> ceremony venue interactive journey */
+.dress-ceremony-journey { position: relative; background: var(--grain), var(--sheet); }
+.dress-section { border-bottom: 0; padding-bottom: 2.5rem; }
+.ceremony-section { border-top: 0; padding-top: 2rem; }
+.art-stage {
+  position: relative; width: min(100%, 34rem); margin: 2.2rem auto 0;
+  will-change: transform, opacity;
+}
+.venue-stage { margin: 0.5rem auto 1.6rem; width: min(100%, 32rem); }
+.art-aura {
+  position: absolute; inset: 12% 10% 8%; border-radius: 50%;
+  opacity: 0.24; filter: blur(40px); pointer-events: none;
+  transition: background-color 0.45s ease;
+}
+.art-img {
+  position: relative; width: 100%; height: auto; display: block;
+  mix-blend-mode: multiply;
+}
+.journey-bridge {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0.25rem 1.5rem; color: var(--ink); background: var(--grain), var(--sheet);
+}
+.journey-path { width: 5.5rem; height: 6.5rem; overflow: visible; }
+.journey-note {
+  margin-top: 0.35rem; font-family: var(--font-script), cursive; font-size: 1.45rem;
+  transition: opacity 0.2s ease;
+}
 .venue-name { margin: 0; font-family: var(--font-serif), serif; font-size: clamp(1.3rem, 3.2vw, 1.8rem); }
 .venue-place { margin: 0.5rem 0 0; font-size: 1rem; }
 .ent { width: min(100%, 56rem); display: grid; gap: 3.5rem; }

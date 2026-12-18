@@ -1,7 +1,5 @@
 import {
   BRIDE_SIDE,
-  CEREMONY,
-  DRESS_CODE,
   GROOM_SIDE,
   PARENTS,
   PRINCIPAL_SPONSORS,
@@ -9,6 +7,7 @@ import {
   SECONDARY_SPONSORS,
   type Role,
 } from "@/lib/content";
+import DressToCeremony from "./DressToCeremony";
 
 function Roles({ roles }: { roles: Role[] }) {
   return (
@@ -38,17 +37,7 @@ function Venue({ title, venue }: { title: string; venue: { name: string; place: 
 export default function Details() {
   return (
     <div id="details" className="details">
-      <section className="detail">
-        <h2>Dress Code</h2>
-        <p className="dress-text">{DRESS_CODE.text}</p>
-        <ul className="swatches" aria-label="Dress code colors">
-          {DRESS_CODE.colors.map((c) => (
-            <li key={c} style={{ background: c }} />
-          ))}
-        </ul>
-      </section>
-
-      <Venue title="Ceremony Venue" venue={CEREMONY} />
+      <DressToCeremony />
 
       <section className="detail">
         <h2>Entourage</h2>
