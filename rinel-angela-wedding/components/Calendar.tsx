@@ -51,7 +51,18 @@ export default function Calendar() {
                   {w.map((d, j) => (
                     <td key={j}>
                       {d === EVENT_DAY ? (
-                        <span className="mark" aria-label="January 23, the wedding day">{d}</span>
+                        <span className="mark" aria-label="January 23, the wedding day">
+                          <svg className="mark-ring" viewBox="0 0 44 44" fill="none" aria-hidden>
+                            <path
+                              d="M24 6 C 35 6, 40 14, 39 24 C 38 34, 29 40, 19 39 C 9 38, 4 30, 5 20 C 6 10, 16 5, 29 8"
+                              stroke="#9f5830"
+                              strokeWidth="2.6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          <span className="mark-num">{d}</span>
+                        </span>
                       ) : (
                         d
                       )}

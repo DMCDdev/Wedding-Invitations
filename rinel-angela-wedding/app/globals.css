@@ -260,15 +260,20 @@ body {
 .cal-crest { width: 3.4rem; height: auto; opacity: 0.32; mix-blend-mode: multiply; margin-bottom: 0.2rem; }
 .cal-kicker { margin: 0; font-family: var(--font-script), cursive; font-size: 1.45rem; color: #86462a; }
 .cal-month { margin: 0.1rem 0 1.35rem; font-family: var(--font-serif), serif; font-weight: 600; font-size: clamp(1.85rem, 5vw, 2.5rem); color: var(--ink); }
-.cal { width: min(100%, 21rem); border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.cal th { padding-bottom: 0.7rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; color: #86462a; }
-.cal td { height: 2.55rem; padding: 0.15rem 0; font-size: 0.98rem; }
+.cal { width: 100%; max-width: 21.5rem; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cal th, .cal td { width: calc(100% / 7); text-align: center; }
+.cal th { padding-bottom: 0.7rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; color: #86462a; }
+.cal td { height: 2.65rem; padding: 0.15rem 0; font-size: 0.98rem; vertical-align: middle; }
 .mark {
-  display: inline-grid; place-items: center; width: 2.35rem; height: 2.35rem;
-  background: rgba(241, 221, 205, 0.72);
-  border: 1.5px solid #9f5830; border-radius: 50%;
+  position: relative; display: inline-grid; place-items: center;
+  width: 2.4rem; height: 2.4rem;
   font-weight: 600; color: #86462a;
 }
+.mark-ring {
+  position: absolute; inset: -0.15rem; width: calc(100% + 0.3rem); height: calc(100% + 0.3rem);
+  pointer-events: none; opacity: 0.9;
+}
+.mark-num { position: relative; z-index: 1; }
 .cal-when { margin: 1.4rem 0 0; font-family: var(--font-serif), serif; font-size: 1.05rem; color: var(--ink); }
 .cal-add { margin-top: 1.5rem; }
 .cal-btn {
