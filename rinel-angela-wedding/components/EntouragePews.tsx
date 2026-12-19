@@ -27,52 +27,48 @@ function Roles({ roles }: { roles: Role[] }) {
 }
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+function pewWindow(p: number, start: number, fadeIn: number, fadeOutStart: number, end: number) {
+  const enter = smooth(clamp01((p - start) / Math.max(0.01, fadeIn)));
+  const exit = smooth(clamp01((p - fadeOutStart) / Math.max(0.01, end - fadeOutStart)));
+  return {
+    opacity: enter * (1 - exit),
+    scale: 0.84 + enter * 0.16 + exit * 0.14,
+    y: (1 - enter) * 32 - exit * 28,
+    active: enter > 0.15 && exit < 0.85,
+  };
+}
 
 export default function EntouragePews() {
-  const rootRef = useRef<HTMLElement>(null);
-  const [aisleProgress, setAisleProgress] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [p, setP] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    const items = Array.from(root.querySelectorAll<HTMLElement>("[data-pew]"));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      items.forEach((el) => el.classList.add("in"));
-      return;
-    }
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }
-    );
-
-    items.forEach((el) => io.observe(el));
+    setReducedMotion(reduced);
+    if (reduced) return;
 
     let raf = 0;
-    const updateAisle = () => {
+    const update = () => {
       raf = 0;
-      const r = root.getBoundingClientRect();
+      const el = trackRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      const total = Math.max(1, root.offsetHeight - vh);
-      setAisleProgress(clamp01(-r.top / total));
+      const navH = 52;
+      const scrollable = Math.max(1, el.offsetHeight - (vh - navH));
+      setP(clamp01((navH - r.top) / scrollable));
     };
+
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(updateAisle);
+      if (!raf) raf = requestAnimationFrame(update);
     };
-    updateAisle();
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
-
     return () => {
-      io.disconnect();
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
@@ -82,37 +78,85 @@ export default function EntouragePews() {
   const leftSponsors = PRINCIPAL_SPONSORS.filter((_, i) => i % 2 === 0);
   const rightSponsors = PRINCIPAL_SPONSORS.filter((_, i) => i % 2 === 1);
 
-  // Camera walks down the aisle toward the retablo altar (centered ~50% 42%)
-  const aisleScale = 1.04 + aisleProgress * 0.28;
-  const aisleY = aisleProgress * -3.5;
+  // Camera walks down the center carpet toward the altar (0.00 -> 0.82)
+  const walkT = smooth(clamp01(p / 0.82));
+  const interiorScale = 1.0 + walkT * 1.15;
+  const interiorOpacity = 1 - smooth(clamp01((p - 0.74) / 0.16));
+
+  // Altar arrival with Priest, Bride, and Groom (0.74 -> 1.00)
+  const altarIn = smooth(clamp01((p - 0.74) / 0.2));
+  const altarScale = 0.88 + altarIn * 0.14;
+
+  // 4 Pew stops along the carpet
+  const row1 = pewWindow(p, 0.0, 0.07, 0.15, 0.22);
+  const row2 = pewWindow(p, 0.18, 0.07, 0.36, 0.43);
+  const row3 = pewWindow(p, 0.39, 0.07, 0.56, 0.63);
+  const row4 = pewWindow(p, 0.59, 0.07, 0.71, 0.78);
 
   return (
-    <section ref={rootRef} className="detail entourage-church" aria-label="Entourage">
-      <div className="church-interior-sticky" aria-hidden>
+    <section
+      ref={trackRef}
+      className={reducedMotion ? "detail entourage-church aisle-track reduced" : "detail entourage-church aisle-track"}
+      aria-label="Entourage"
+    >
+      <div className="aisle-viewport">
+        {/* Background Layer 1: Walking down the church carpet */}
         <div
-          className="church-interior-frame"
+          className="aisle-bg-layer"
+          aria-hidden
           style={{
-            transform: `translate3d(0, ${aisleY.toFixed(2)}%, 0) scale(${aisleScale.toFixed(3)})`,
+            opacity: interiorOpacity * 0.62,
+            transform: `scale(${interiorScale.toFixed(3)})`,
           }}
         >
           <Image
-            className="church-interior-img"
+            className="aisle-bg-img"
             src="/images/church-interior.png"
             alt=""
             width={864}
             height={1152}
           />
         </div>
-      </div>
 
-      <div className="entourage-aisle">
-        <header className="pew-header" data-pew>
-          <p className="pew-kicker">Inside Our Lady of Fatima Parish</p>
+        {/* Background Layer 2: Arrival at the Altar (Priest, Bride & Groom) */}
+        <div
+          className="aisle-altar-layer"
+          style={{
+            opacity: altarIn,
+            transform: `scale(${altarScale.toFixed(3)})`,
+          }}
+        >
+          <Image
+            className="aisle-altar-img"
+            src="/images/altar-ceremony.png"
+            alt="The bride and groom standing before the priest at the sunlit retablo altar"
+            width={1152}
+            height={864}
+          />
+          <div className="altar-caption" style={{ opacity: smooth(clamp01((p - 0.84) / 0.12)) }}>
+            <p className="pew-kicker">At the Altar</p>
+            <h3>Rinel &amp; Angela Kate</h3>
+          </div>
+        </div>
+
+        {/* Floating Entourage Header */}
+        <header
+          className="aisle-header"
+          style={{ opacity: 1 - smooth(clamp01((p - 0.72) / 0.12)) }}
+        >
+          <p className="pew-kicker">Walking Down the Aisle</p>
           <h2>Entourage</h2>
         </header>
 
-        {/* Front Pews: Parents */}
-        <div className="pew-row" data-pew>
+        {/* Pop-up Pew Row 1: Parents */}
+        <div
+          className="aisle-pew-layer"
+          style={{
+            opacity: row1.opacity,
+            transform: `translate3d(0, ${row1.y.toFixed(1)}px, 0) scale(${row1.scale.toFixed(3)})`,
+            pointerEvents: row1.active ? "auto" : "none",
+          }}
+        >
           <h3 className="pew-row-title">Front Pews &middot; Parents</h3>
           <div className="pew-pair">
             <div className="pew-seat pew-left">
@@ -125,8 +169,15 @@ export default function EntouragePews() {
           </div>
         </div>
 
-        {/* Side Pews: Bride's & Groom's Entourage */}
-        <div className="pew-row" data-pew>
+        {/* Pop-up Pew Row 2: Bride's & Groom's Entourage */}
+        <div
+          className="aisle-pew-layer"
+          style={{
+            opacity: row2.opacity,
+            transform: `translate3d(0, ${row2.y.toFixed(1)}px, 0) scale(${row2.scale.toFixed(3)})`,
+            pointerEvents: row2.active ? "auto" : "none",
+          }}
+        >
           <h3 className="pew-row-title">Side Pews &middot; Bridal &amp; Groom&rsquo;s Party</h3>
           <div className="pew-pair">
             <div className="pew-seat pew-left">
@@ -141,8 +192,15 @@ export default function EntouragePews() {
           </div>
         </div>
 
-        {/* Sponsor Pews: Principal Sponsors */}
-        <div className="pew-row" data-pew>
+        {/* Pop-up Pew Row 3: Principal Sponsors */}
+        <div
+          className="aisle-pew-layer"
+          style={{
+            opacity: row3.opacity,
+            transform: `translate3d(0, ${row3.y.toFixed(1)}px, 0) scale(${row3.scale.toFixed(3)})`,
+            pointerEvents: row3.active ? "auto" : "none",
+          }}
+        >
           <h3 className="pew-row-title">Principal Sponsors</h3>
           <p className="sub">Ninong &amp; Ninang</p>
           <div className="pew-pair">
@@ -164,8 +222,15 @@ export default function EntouragePews() {
           </div>
         </div>
 
-        {/* Honor Pews: Secondary Sponsors */}
-        <div className="pew-row" data-pew>
+        {/* Pop-up Pew Row 4: Secondary Sponsors */}
+        <div
+          className="aisle-pew-layer"
+          style={{
+            opacity: row4.opacity,
+            transform: `translate3d(0, ${row4.y.toFixed(1)}px, 0) scale(${row4.scale.toFixed(3)})`,
+            pointerEvents: row4.active ? "auto" : "none",
+          }}
+        >
           <h3 className="pew-row-title">Secondary Sponsors</h3>
           <div className="pew-center-seat">
             <Roles roles={SECONDARY_SPONSORS} />
