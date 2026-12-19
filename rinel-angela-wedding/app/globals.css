@@ -717,14 +717,16 @@ body {
 .rsvp-attendance { border: 0; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
 .rsvp-choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
 .rsvp-choice {
-  display: flex; align-items: center; justify-content: center; gap: 0.45rem;
-  padding: 0.7rem 0.8rem; font-size: 0.9rem; cursor: pointer;
-  background: rgba(255, 253, 249, 0.85); border: 1px solid rgba(77, 62, 44, 0.28);
-  border-radius: 0.25rem; transition: background 0.2s, border-color 0.2s, color 0.2s;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0.75rem 0.9rem; font: inherit; font-size: 0.92rem; cursor: pointer;
+  color: var(--ink); background: rgba(255, 253, 249, 0.88);
+  border: 1px solid rgba(77, 62, 44, 0.28);
+  border-radius: 0.25rem; transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
 }
-.rsvp-choice input { accent-color: #86462a; }
+.rsvp-choice:hover { border-color: #86462a; }
+.rsvp-choice:focus-visible { outline: 2px solid #5b4a33; outline-offset: 2px; }
 .rsvp-choice.active {
-  background: rgba(241, 221, 205, 0.75); border-color: #86462a; font-weight: 600; color: #5e301b;
+  background: #86462a; border-color: #86462a; font-weight: 600; color: var(--sheet);
 }
 .rsvp-submit-btn, .rsvp-reset-btn {
   margin-top: 0.35rem; padding: 0.8rem 1.8rem; font: inherit; font-size: 0.95rem;

@@ -92,26 +92,22 @@ export default function Rsvp() {
               <fieldset className="rsvp-attendance">
                 <legend>Will you be attending?</legend>
                 <div className="rsvp-choices">
-                  <label className={attending === "yes" ? "rsvp-choice active" : "rsvp-choice"}>
-                    <input
-                      type="radio"
-                      name="attending"
-                      value="yes"
-                      checked={attending === "yes"}
-                      onChange={() => setAttending("yes")}
-                    />
+                  <button
+                    type="button"
+                    className={attending === "yes" ? "rsvp-choice active" : "rsvp-choice"}
+                    aria-pressed={attending === "yes"}
+                    onClick={() => setAttending("yes")}
+                  >
                     Joyfully Accepts
-                  </label>
-                  <label className={attending === "no" ? "rsvp-choice active" : "rsvp-choice"}>
-                    <input
-                      type="radio"
-                      name="attending"
-                      value="no"
-                      checked={attending === "no"}
-                      onChange={() => setAttending("no")}
-                    />
+                  </button>
+                  <button
+                    type="button"
+                    className={attending === "no" ? "rsvp-choice active" : "rsvp-choice"}
+                    aria-pressed={attending === "no"}
+                    onClick={() => setAttending("no")}
+                  >
                     Regretfully Declines
-                  </label>
+                  </button>
                 </div>
               </fieldset>
 
