@@ -86,6 +86,7 @@ export default function Site() {
   const [attendingCount, setAttendingCount] = useState<number>(0);
   const [bannerOpen, setBannerOpen] = useState(true);
   const [pastHero, setPastHero] = useState(false);
+  const wasPastHeroRef = useRef(false);
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -101,12 +102,26 @@ export default function Site() {
     const el = heroRef.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      ([entry]) => setPastHero(!entry.isIntersecting),
-      { threshold: 0.05 }
+      ([entry]) => {
+        const isPast = !entry.isIntersecting;
+        setPastHero(isPast);
+        if (wasPastHeroRef.current && !isPast) {
+          // User returned back to the Home section -> bring the banner back
+          setBannerOpen(true);
+        }
+        wasPastHeroRef.current = isPast;
+      },
+      { threshold: 0.15 }
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  useEffect(() => {
+    const showSticky = bannerOpen && pastHero;
+    document.documentElement.classList.toggle("has-rsvp-banner", showSticky);
+    return () => document.documentElement.classList.remove("has-rsvp-banner");
+  }, [bannerOpen, pastHero]);
 
   return (
     <>
@@ -119,7 +134,12 @@ export default function Site() {
           <ul>
             {LINKS.map((l) => (
               <li key={l.id}>
-                <a href={"#" + l.id}>
+                <a
+                  href={"#" + l.id}
+                  onClick={() => {
+                    if (l.id === HOME) setBannerOpen(true);
+                  }}
+                >
                   {l.label}
                   {l.id === "rsvp" && (
                     <span className="nav-rsvp-badge" aria-label={`${attendingCount} attending`}>
