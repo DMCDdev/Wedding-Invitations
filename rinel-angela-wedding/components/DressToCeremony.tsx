@@ -76,18 +76,18 @@ export default function DressToCeremony() {
   const frontScale = 1 - flipToBack * 0.12;
   const frontY = flipToBack * 18;
 
-  // Rear-view guests appear as drone climbs behind them (0.16 -> 0.44), then drone flies down past them (0.42 -> 0.62)
+  // Rear-view guests appear as drone climbs behind them (0.14 -> 0.44), standing on the church pavement, then drone flies down past them
   const backIn = smooth(clamp01((p - 0.14) / 0.14));
   const flyDownPast = smooth(clamp01((p - 0.4) / 0.22));
   const backOpacity = backIn * (1 - smooth(clamp01((p - 0.46) / 0.16)));
-  const backScale = 0.88 - smooth(clamp01((p - 0.22) / 0.18)) * 0.08 + flyDownPast * 0.58;
-  const backY = 44 + flyDownPast * 120;
+  const backScale = 0.74 - smooth(clamp01((p - 0.22) / 0.18)) * 0.08 + flyDownPast * 0.62;
+  const backY = 92 + flyDownPast * 125;
 
-  // Beat 2 -> 3 -> 4: Church enlarges prominently behind the guests' backs, levels out, then doors open & zoom inside
+  // Beat 2 -> 3 -> 4: Church is enlarged behind the guests' backs so their feet sit on its pavement, then doors open & zoom inside
   const churchRise = smooth(clamp01((p - 0.12) / 0.3));
   const enterDoors = smooth(clamp01((p - 0.72) / 0.26));
-  const churchScale = 0.72 + churchRise * 0.36 + enterDoors * 1.85;
-  const churchY = (1 - churchRise) * -32;
+  const churchScale = 0.86 + churchRise * 0.34 + enterDoors * 1.9;
+  const churchY = (1 - churchRise) * -16;
   const churchRotateX = (1 - churchRise) * 12 + tilt.y * -3;
   const churchRotateY = tilt.x * 4;
   const churchOpacity = smooth(clamp01((p - 0.1) / 0.14)) * (1 - smooth(clamp01((p - 0.88) / 0.12)));
