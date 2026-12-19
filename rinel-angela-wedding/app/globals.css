@@ -324,6 +324,7 @@ body {
 .drone-church { z-index: 2; transform-origin: 50% 66%; }
 .drone-title { z-index: 3; align-content: start; padding-top: clamp(1.5rem, 4svh, 3.5rem); }
 .drone-guests { z-index: 4; }
+.drone-pew-layer { z-index: 6; padding-top: 4.8rem; }
 .drone-cue {
   position: absolute; bottom: 1.25rem; left: 50%; translate: -50% 0; z-index: 5;
   margin: 0; font-family: var(--font-script), cursive; font-size: 1.35rem;

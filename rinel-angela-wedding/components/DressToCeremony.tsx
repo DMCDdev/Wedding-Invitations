@@ -317,7 +317,7 @@ export default function DressToCeremony() {
           </header>
 
           <div
-            className="drone-layer"
+            className="drone-layer drone-pew-layer"
             style={{ pointerEvents: row1.active ? "auto" : "none" }}
           >
             <div
@@ -341,7 +341,7 @@ export default function DressToCeremony() {
           </div>
 
           <div
-            className="drone-layer"
+            className="drone-layer drone-pew-layer"
             style={{ pointerEvents: row2.active ? "auto" : "none" }}
           >
             <div
@@ -367,7 +367,7 @@ export default function DressToCeremony() {
           </div>
 
           <div
-            className="drone-layer"
+            className="drone-layer drone-pew-layer"
             style={{ pointerEvents: row3.active ? "auto" : "none" }}
           >
             <div
@@ -400,7 +400,7 @@ export default function DressToCeremony() {
           </div>
 
           <div
-            className="drone-layer"
+            className="drone-layer drone-pew-layer"
             style={{ pointerEvents: row4.active ? "auto" : "none" }}
           >
             <div
