@@ -145,11 +145,15 @@ export default function DressToCeremony() {
   const interiorScale = 1.0 + walkT * 0.78;
   const interiorOpacity = interiorIn * 0.92 * interiorOut;
 
-  // Entourage header & 4 Pew Stops along the carpet (0.46 -> 0.84)
-  const entourageHeaderOpacity = smooth(clamp01((p - 0.45) / 0.05)) * (1 - smooth(clamp01((p - 0.8) / 0.05)));
-  const row1 = pewWindow(p, 0.46, 0.04, 0.53, 0.57);
-  const row2 = pewWindow(p, 0.55, 0.04, 0.64, 0.68);
-  const row3 = pewWindow(p, 0.66, 0.04, 0.74, 0.78);
+  // Entourage intro right upon stepping inside (0.41 -> 0.51), then 4 Pew Stops along the carpet (0.49 -> 0.85)
+  const entourageIntroIn = smooth(clamp01((p - 0.4) / 0.05));
+  const entourageIntroOut = 1 - smooth(clamp01((p - 0.48) / 0.05));
+  const entourageIntroOpacity = entourageIntroIn * entourageIntroOut;
+  const entourageIntroY = (1 - entourageIntroIn) * 20 - smooth(clamp01((p - 0.48) / 0.05)) * 24;
+
+  const row1 = pewWindow(p, 0.49, 0.04, 0.55, 0.59);
+  const row2 = pewWindow(p, 0.57, 0.04, 0.65, 0.69);
+  const row3 = pewWindow(p, 0.67, 0.04, 0.74, 0.78);
   const row4 = pewWindow(p, 0.76, 0.04, 0.81, 0.85);
 
   // --- ACT 4: Arrival at the Altar with Priest, Bride & Groom (0.84 -> 1.00) ---
@@ -310,11 +314,20 @@ export default function DressToCeremony() {
             </div>
           </div>
 
-          {/* Layer 5: Inside Church Entourage Header & Pop-Up Pew Seats */}
-          <header className="aisle-header" style={{ opacity: entourageHeaderOpacity }}>
-            <p className="pew-kicker">Walking Down the Aisle</p>
-            <h2>Entourage</h2>
-          </header>
+          {/* Layer 5: Entourage Intro upon entering the church, then Pop-Up Pew Seats */}
+          <div
+            className="drone-layer drone-entourage-intro"
+            aria-hidden={entourageIntroOpacity < 0.05}
+            style={{
+              opacity: entourageIntroOpacity,
+              transform: `translate3d(${(tilt.x * 5).toFixed(1)}px, ${(entourageIntroY + tilt.y * 4).toFixed(1)}px, 0)`,
+            }}
+          >
+            <div className="ceremony-foreground">
+              <h2>Entourage</h2>
+              <p className="pew-kicker">Scroll down to walk down the aisle</p>
+            </div>
+          </div>
 
           <div
             className="drone-layer drone-pew-layer"
