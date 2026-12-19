@@ -291,12 +291,21 @@ export default function DressToCeremony() {
             style={{
               opacity: titleOpacity,
               transform: `translate3d(${(tilt.x * 7).toFixed(1)}px, ${(titleY + tilt.y * 5).toFixed(1)}px, 0)`,
+              pointerEvents: titleOpacity > 0.25 ? "auto" : "none",
             }}
           >
             <div className="ceremony-foreground">
               <h2>Ceremony Venue</h2>
               <p className="venue-name">{CEREMONY.name}</p>
               <p className="venue-place">{CEREMONY.place}</p>
+              <a
+                className="venue-map-btn"
+                href={CEREMONY.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View in Google Maps
+              </a>
             </div>
           </div>
 
@@ -539,6 +548,7 @@ export default function DressToCeremony() {
             style={{
               opacity: recepIn,
               transform: `scale(${recepScale.toFixed(3)})`,
+              pointerEvents: recepIn > 0.25 ? "auto" : "none",
             }}
           >
             <Image
@@ -552,6 +562,14 @@ export default function DressToCeremony() {
               <h2>Reception Venue</h2>
               <p className="venue-name">{RECEPTION.name}</p>
               <p className="venue-place">{RECEPTION.place}</p>
+              <a
+                className="venue-map-btn"
+                href={RECEPTION.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View in Google Maps
+              </a>
             </div>
           </div>
         </div>
