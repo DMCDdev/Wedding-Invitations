@@ -145,12 +145,12 @@ export default function DressToCeremony() {
   const interiorScale = 1.0 + walkT * 0.78;
   const interiorOpacity = interiorIn * 0.92 * interiorOut;
 
-  // Entourage header & 4 Pew Stops along the carpet (0.48 -> 0.86)
-  const entourageHeaderOpacity = smooth(clamp01((p - 0.46) / 0.05)) * (1 - smooth(clamp01((p - 0.82) / 0.06)));
-  const row1 = pewWindow(p, 0.47, 0.04, 0.54, 0.58);
-  const row2 = pewWindow(p, 0.56, 0.04, 0.66, 0.7);
-  const row3 = pewWindow(p, 0.68, 0.04, 0.76, 0.8);
-  const row4 = pewWindow(p, 0.78, 0.04, 0.83, 0.87);
+  // Entourage header & 4 Pew Stops along the carpet (0.46 -> 0.84)
+  const entourageHeaderOpacity = smooth(clamp01((p - 0.45) / 0.05)) * (1 - smooth(clamp01((p - 0.8) / 0.05)));
+  const row1 = pewWindow(p, 0.46, 0.04, 0.53, 0.57);
+  const row2 = pewWindow(p, 0.55, 0.04, 0.64, 0.68);
+  const row3 = pewWindow(p, 0.66, 0.04, 0.74, 0.78);
+  const row4 = pewWindow(p, 0.76, 0.04, 0.81, 0.85);
 
   // --- ACT 4: Arrival at the Altar with Priest, Bride & Groom (0.84 -> 1.00) ---
   const altarIn = smooth(clamp01((p - 0.84) / 0.1));
@@ -411,8 +411,14 @@ export default function DressToCeremony() {
               }}
             >
               <h3 className="pew-row-title">Secondary Sponsors</h3>
-              <div className="pew-center-seat">
-                <Roles roles={SECONDARY_SPONSORS} />
+              <div className="pew-pair">
+                <div className="pew-seat pew-left">
+                  <Roles roles={SECONDARY_SPONSORS.slice(0, 2)} />
+                </div>
+                <div className="pew-aisle-gap" aria-hidden />
+                <div className="pew-seat pew-right">
+                  <Roles roles={SECONDARY_SPONSORS.slice(2)} />
+                </div>
               </div>
             </div>
           </div>
