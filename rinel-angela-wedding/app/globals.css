@@ -358,7 +358,7 @@ body {
 .drone-interior { z-index: 1; }
 .drone-art-img { width: auto; max-width: min(100%, 38rem); max-height: 82svh; height: auto; mix-blend-mode: multiply; }
 .drone-church { z-index: 2; transform-origin: 50% 66%; }
-.drone-title { z-index: 3; align-content: start; padding-top: clamp(1.5rem, 4svh, 3.5rem); }
+.drone-title { z-index: 3; top: var(--nav-h); align-content: start; padding-top: clamp(1rem, 3svh, 2.5rem); }
 .drone-guests { z-index: 4; }
 .drone-pew-layer { z-index: 6; padding-top: 1.5rem; }
 .drone-entourage-intro { z-index: 6; }
