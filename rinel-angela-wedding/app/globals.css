@@ -346,7 +346,8 @@ body {
 .story-anchor { position: absolute; top: 69%; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-margin-top: var(--nav-h); }
 .drone-track.reduced { height: auto; }
 .drone-viewport {
-  position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h));
+  position: sticky; top: 0; height: 100vh; height: 100dvh;
+  padding-top: var(--nav-h);
   overflow: hidden; display: grid; place-items: center;
   perspective: 1200px;
 }

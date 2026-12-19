@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { googleUrl } from "@/lib/event";
 
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 const EVENT_DAY = 23;
@@ -11,6 +14,16 @@ const cells: (number | null)[] = [
 ];
 while (cells.length % 7) cells.push(null);
 const weeks = Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7));
+
+function handleAddToCalendar() {
+  const ua = navigator.userAgent || "";
+  const isApple = /iPad|iPhone|iPod|Macintosh/.test(ua) && !/Chrome|CriOS|Android/.test(ua);
+  if (isApple) {
+    window.location.href = "/api/event";
+  } else {
+    window.open(googleUrl, "_blank", "noopener,noreferrer");
+  }
+}
 
 export default function Calendar() {
   return (
@@ -76,9 +89,9 @@ export default function Calendar() {
           <p className="cal-when">Saturday, January 23, 2027 &middot; 9:00 AM</p>
 
           <div className="cal-add">
-            <a className="cal-btn" href="/api/event">
+            <button type="button" className="cal-btn" onClick={handleAddToCalendar}>
               Add to Calendar
-            </a>
+            </button>
           </div>
         </div>
       </div>

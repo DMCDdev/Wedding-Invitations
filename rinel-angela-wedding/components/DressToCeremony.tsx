@@ -73,9 +73,8 @@ export default function DressToCeremony() {
       if (!el) return;
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      const navH = 52;
-      const scrollable = Math.max(1, el.offsetHeight - (vh - navH));
-      setP(clamp01((navH - r.top) / scrollable));
+      const scrollable = Math.max(1, el.offsetHeight - vh);
+      setP(clamp01(-r.top / scrollable));
     };
 
     const onScroll = () => {
