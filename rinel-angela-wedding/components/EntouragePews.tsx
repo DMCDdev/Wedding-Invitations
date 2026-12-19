@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import {
   BRIDE_SIDE,
   GROOM_SIDE,
@@ -9,7 +10,6 @@ import {
   SECONDARY_SPONSORS,
   type Role,
 } from "@/lib/content";
-import AnimatedChurchInterior from "./AnimatedChurchInterior";
 
 function Roles({ roles }: { roles: Role[] }) {
   return (
@@ -26,8 +26,11 @@ function Roles({ roles }: { roles: Role[] }) {
   );
 }
 
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
 export default function EntouragePews() {
   const rootRef = useRef<HTMLElement>(null);
+  const [aisleProgress, setAisleProgress] = useState(0);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -52,17 +55,53 @@ export default function EntouragePews() {
     );
 
     items.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+
+    let raf = 0;
+    const updateAisle = () => {
+      raf = 0;
+      const r = root.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const total = Math.max(1, root.offsetHeight - vh);
+      setAisleProgress(clamp01(-r.top / total));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(updateAisle);
+    };
+    updateAisle();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      io.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const leftSponsors = PRINCIPAL_SPONSORS.filter((_, i) => i % 2 === 0);
   const rightSponsors = PRINCIPAL_SPONSORS.filter((_, i) => i % 2 === 1);
 
+  // Camera walks down the aisle toward the retablo altar (centered ~50% 42%)
+  const aisleScale = 1.04 + aisleProgress * 0.28;
+  const aisleY = aisleProgress * -3.5;
+
   return (
     <section ref={rootRef} className="detail entourage-church" aria-label="Entourage">
       <div className="church-interior-sticky" aria-hidden>
-        <div className="church-interior-frame">
-          <AnimatedChurchInterior />
+        <div
+          className="church-interior-frame"
+          style={{
+            transform: `translate3d(0, ${aisleY.toFixed(2)}%, 0) scale(${aisleScale.toFixed(3)})`,
+          }}
+        >
+          <Image
+            className="church-interior-img"
+            src="/images/church-interior.png"
+            alt=""
+            width={864}
+            height={1152}
+          />
         </div>
       </div>
 
