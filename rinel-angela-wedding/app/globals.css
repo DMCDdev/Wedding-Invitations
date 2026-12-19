@@ -566,7 +566,7 @@ body {
 }
 @media (max-width: 640px) {
   .drone-church { padding: 0; }
-  .church-portal-stage { width: 118vw; max-width: none; }
+  .church-portal-stage { width: 114vw; max-width: none; margin-inline: -7vw; }
   .drone-guests { padding: 0 0.5rem; }
   .art-stage { width: 92vw; }
   .drone-title { padding-top: clamp(1.2rem, 4svh, 2.5rem); }
