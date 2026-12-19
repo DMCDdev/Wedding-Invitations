@@ -11,7 +11,7 @@ const HOME = "r&a-invitation";
 const LINKS = [
   { label: "Home", id: HOME },
   { label: "Calendar", id: "calendar" },
-  { label: "Details & Entourage", id: "details" },
+  { label: "Details", id: "details" },
   { label: "Our Story", id: "our-story" },
   { label: "Gifts", id: "gifts" },
   { label: "RSVP", id: "rsvp" },
