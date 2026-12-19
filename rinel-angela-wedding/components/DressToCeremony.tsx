@@ -2,7 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { CEREMONY, DRESS_CODE } from "@/lib/content";
+import {
+  BRIDE_SIDE,
+  CEREMONY,
+  DRESS_CODE,
+  GROOM_SIDE,
+  PARENTS,
+  PRINCIPAL_SPONSORS,
+  SECONDARY_SPONSORS,
+  type Role,
+} from "@/lib/content";
 
 const SWATCH_NAMES: Record<string, string> = {
   "#d6bd9f": "Warm Sand",
@@ -14,6 +23,32 @@ const SWATCH_NAMES: Record<string, string> = {
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
+
+function Roles({ roles }: { roles: Role[] }) {
+  return (
+    <dl className="roles">
+      {roles.map((r) => (
+        <div key={r.label} className="role">
+          <dt>{r.label}</dt>
+          {r.names.map((n) => (
+            <dd key={n}>{n}</dd>
+          ))}
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function pewWindow(p: number, start: number, fadeIn: number, fadeOutStart: number, end: number) {
+  const enter = smooth(clamp01((p - start) / Math.max(0.01, fadeIn)));
+  const exit = smooth(clamp01((p - fadeOutStart) / Math.max(0.01, end - fadeOutStart)));
+  return {
+    opacity: enter * (1 - exit),
+    scale: 0.74 + enter * 0.26 + exit * 0.2,
+    y: (1 - enter) * 40 - exit * 38,
+    active: enter > 0.15 && exit < 0.85,
+  };
+}
 
 export default function DressToCeremony() {
   const [activeColor, setActiveColor] = useState<string>(DRESS_CODE.colors[0]);
@@ -39,8 +74,7 @@ export default function DressToCeremony() {
       const vh = window.innerHeight;
       const navH = 52;
       const scrollable = Math.max(1, el.offsetHeight - (vh - navH));
-      const raw = (navH - r.top) / scrollable;
-      setP(clamp01(raw));
+      setP(clamp01((navH - r.top) / scrollable));
     };
 
     const onScroll = () => {
@@ -70,39 +104,58 @@ export default function DressToCeremony() {
     setTilt({ x: 0, y: 0 });
   }
 
-  // Beat 1 -> 2 (0.00 -> 0.28): Front guests -> Drone flies up & behind to show rear-view guests
-  const flipToBack = smooth(clamp01((p - 0.1) / 0.16));
+  const leftSponsors = PRINCIPAL_SPONSORS.filter((_, i) => i % 2 === 0);
+  const rightSponsors = PRINCIPAL_SPONSORS.filter((_, i) => i % 2 === 1);
+
+  // --- ACT 1: Front Guests -> Rear-View Guests on Church Pavement (0.00 -> 0.28) ---
+  const flipToBack = smooth(clamp01((p - 0.05) / 0.08));
   const frontOpacity = 1 - flipToBack;
   const frontScale = 1 - flipToBack * 0.12;
   const frontY = flipToBack * 18;
 
-  // Rear-view guests appear as drone climbs behind them (0.14 -> 0.44), standing on the church pavement, then drone flies down past them
-  const backIn = smooth(clamp01((p - 0.14) / 0.14));
-  const flyDownPast = smooth(clamp01((p - 0.4) / 0.22));
-  const backOpacity = backIn * (1 - smooth(clamp01((p - 0.46) / 0.16)));
-  const backScale = 0.74 - smooth(clamp01((p - 0.22) / 0.18)) * 0.08 + flyDownPast * 0.62;
+  const backIn = smooth(clamp01((p - 0.07) / 0.07));
+  const flyDownPast = smooth(clamp01((p - 0.2) / 0.1));
+  const backOpacity = backIn * (1 - smooth(clamp01((p - 0.22) / 0.08)));
+  const backScale = 0.74 - smooth(clamp01((p - 0.11) / 0.09)) * 0.08 + flyDownPast * 0.62;
   const backY = 92 + flyDownPast * 125;
 
-  // Beat 2 -> 3 -> 4: Church is enlarged behind the guests' backs so their feet sit on its pavement, then doors open & zoom inside
-  const churchRise = smooth(clamp01((p - 0.12) / 0.3));
-  const enterDoors = smooth(clamp01((p - 0.72) / 0.26));
-  const churchScale = 0.86 + churchRise * 0.34 + enterDoors * 1.9;
+  // --- ACT 2: Church Enlarges -> Floating Venue Text -> Doors Open & Enter (0.06 -> 0.48) ---
+  const churchRise = smooth(clamp01((p - 0.06) / 0.15));
+  const enterDoors = smooth(clamp01((p - 0.36) / 0.13));
+  const churchScale = 0.86 + churchRise * 0.34 + enterDoors * 1.95;
   const churchY = (1 - churchRise) * -16;
   const churchRotateX = (1 - churchRise) * 12 + tilt.y * -3;
   const churchRotateY = tilt.x * 4;
-  const churchOpacity = smooth(clamp01((p - 0.1) / 0.14)) * (1 - smooth(clamp01((p - 0.88) / 0.12)));
+  const churchOpacity = smooth(clamp01((p - 0.05) / 0.07)) * (1 - smooth(clamp01((p - 0.43) / 0.07)));
 
-  // Floating Ceremony Venue title: appears earlier and stays visible much longer before entering the church
-  const titleIn = smooth(clamp01((p - 0.24) / 0.14));
-  const titleOut = 1 - smooth(clamp01((p - 0.74) / 0.12));
+  const titleIn = smooth(clamp01((p - 0.12) / 0.07));
+  const titleOut = 1 - smooth(clamp01((p - 0.36) / 0.06));
   const titleOpacity = titleIn * titleOut;
-  const titleY = (1 - titleIn) * 18 - smooth(clamp01((p - 0.74) / 0.12)) * 24;
+  const titleY = (1 - titleIn) * 18 - smooth(clamp01((p - 0.36) / 0.06)) * 24;
 
-  // Arched doors open + interior zooms forward
-  const doorOpen = smooth(clamp01((p - 0.66) / 0.22));
+  const doorOpen = smooth(clamp01((p - 0.33) / 0.11));
   const doorAngle = doorOpen * 115;
-  const interiorIn = smooth(clamp01((p - 0.76) / 0.24));
-  const interiorScale = 0.58 + interiorIn * 0.46;
+
+  // --- ACT 3: Continuous Interior Carpet Walk (0.38 -> 0.88) ---
+  const interiorIn = smooth(clamp01((p - 0.38) / 0.11));
+  const interiorOut = 1 - smooth(clamp01((p - 0.82) / 0.08));
+  const walkT = smooth(clamp01((p - 0.44) / 0.42));
+  const stepBob = reducedMotion ? 0 : Math.sin(walkT * Math.PI * 10) * 5 * (1 - clamp01((p - 0.8) / 0.08));
+  const stepSway = reducedMotion ? 0 : Math.cos(walkT * Math.PI * 5) * 3 * (1 - clamp01((p - 0.8) / 0.08));
+  const interiorScale = 0.62 + interiorIn * 0.38 + walkT * 1.32;
+  const interiorOpacity = interiorIn * 0.72 * interiorOut;
+
+  // Entourage header & 4 Pew Stops along the carpet (0.48 -> 0.86)
+  const entourageHeaderOpacity = smooth(clamp01((p - 0.46) / 0.05)) * (1 - smooth(clamp01((p - 0.82) / 0.06)));
+  const row1 = pewWindow(p, 0.47, 0.04, 0.54, 0.58);
+  const row2 = pewWindow(p, 0.56, 0.04, 0.66, 0.7);
+  const row3 = pewWindow(p, 0.68, 0.04, 0.76, 0.8);
+  const row4 = pewWindow(p, 0.78, 0.04, 0.83, 0.87);
+
+  // --- ACT 4: Arrival at the Altar with Priest, Bride & Groom (0.84 -> 1.00) ---
+  const altarIn = smooth(clamp01((p - 0.84) / 0.1));
+  const altarScale = 0.88 + altarIn * 0.14;
+  const altarCaptionOpacity = smooth(clamp01((p - 0.9) / 0.08));
 
   return (
     <div className="dress-ceremony-journey">
@@ -137,24 +190,25 @@ export default function DressToCeremony() {
         </p>
       </section>
 
+      {/* ONE Continuous Sticky 3D Drone Camera Track (Outside -> Inside -> Altar) */}
       <div
         ref={trackRef}
-        className={reducedMotion ? "drone-track reduced" : "drone-track"}
+        className={reducedMotion ? "drone-track unified reduced" : "drone-track unified"}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
       >
         <div className="drone-viewport">
-          {/* Layer 1: Church Interior (zooms forward from inside the doors) */}
+          {/* Layer 1: Church Interior Carpet Walk */}
           <div
-            className="drone-layer drone-interior"
+            className="drone-layer drone-interior aisle-bg-layer"
             aria-hidden
             style={{
-              opacity: interiorIn * 0.58,
-              transform: `translate3d(${(tilt.x * -4).toFixed(1)}px, ${(tilt.y * -4).toFixed(1)}px, 0) scale(${interiorScale.toFixed(3)})`,
+              opacity: interiorOpacity,
+              transform: `translate3d(${(stepSway + tilt.x * -3).toFixed(1)}px, ${(stepBob + tilt.y * -3).toFixed(1)}px, 0) scale(${interiorScale.toFixed(3)})`,
             }}
           >
             <Image
-              className="drone-art-img"
+              className="aisle-bg-img"
               src="/images/church-interior.png"
               alt=""
               width={864}
@@ -201,7 +255,7 @@ export default function DressToCeremony() {
             </div>
           </div>
 
-          {/* Layer 3: Floating Ceremony Venue Title on top of the church */}
+          {/* Layer 3: Floating Ceremony Venue Title */}
           <div
             className="drone-layer drone-title"
             style={{
@@ -236,7 +290,7 @@ export default function DressToCeremony() {
             </div>
           </div>
 
-          {/* Layer 4b: Guests Seen From Behind (drone flies up behind them toward the church) */}
+          {/* Layer 4b: Guests Seen From Behind */}
           <div
             className="drone-layer drone-guests"
             aria-hidden
@@ -256,15 +310,133 @@ export default function DressToCeremony() {
             </div>
           </div>
 
-          <p className="drone-cue" aria-hidden style={{ opacity: p < 0.9 ? 0.78 : 0 }}>
-            {p < 0.16
-              ? "Scroll to follow the guests"
-              : p < 0.44
-                ? "Rising behind the guests toward the parish"
-                : p < 0.66
-                  ? "Descending to Our Lady of Fatima Parish"
-                  : "Opening the doors — stepping inside"}
-          </p>
+          {/* Layer 5: Inside Church Entourage Header & Pop-Up Pew Seats */}
+          <header className="aisle-header" style={{ opacity: entourageHeaderOpacity }}>
+            <p className="pew-kicker">Walking Down the Aisle</p>
+            <h2>Entourage</h2>
+          </header>
+
+          <div
+            className="drone-layer"
+            style={{ pointerEvents: row1.active ? "auto" : "none" }}
+          >
+            <div
+              className="aisle-pew-layer"
+              style={{
+                opacity: row1.opacity,
+                transform: `translate3d(0, ${row1.y.toFixed(1)}px, 0) scale(${row1.scale.toFixed(3)})`,
+              }}
+            >
+              <h3 className="pew-row-title">Front Pews &middot; Parents</h3>
+              <div className="pew-pair">
+                <div className="pew-seat pew-left">
+                  <Roles roles={[PARENTS[0]]} />
+                </div>
+                <div className="pew-aisle-gap" aria-hidden />
+                <div className="pew-seat pew-right">
+                  <Roles roles={[PARENTS[1]]} />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="drone-layer"
+            style={{ pointerEvents: row2.active ? "auto" : "none" }}
+          >
+            <div
+              className="aisle-pew-layer"
+              style={{
+                opacity: row2.opacity,
+                transform: `translate3d(0, ${row2.y.toFixed(1)}px, 0) scale(${row2.scale.toFixed(3)})`,
+              }}
+            >
+              <h3 className="pew-row-title">Side Pews &middot; Bridal &amp; Groom&rsquo;s Party</h3>
+              <div className="pew-pair">
+                <div className="pew-seat pew-left">
+                  <h4>Bride&rsquo;s Entourage</h4>
+                  <Roles roles={BRIDE_SIDE} />
+                </div>
+                <div className="pew-aisle-gap" aria-hidden />
+                <div className="pew-seat pew-right">
+                  <h4>Groom&rsquo;s Entourage</h4>
+                  <Roles roles={GROOM_SIDE} />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="drone-layer"
+            style={{ pointerEvents: row3.active ? "auto" : "none" }}
+          >
+            <div
+              className="aisle-pew-layer"
+              style={{
+                opacity: row3.opacity,
+                transform: `translate3d(0, ${row3.y.toFixed(1)}px, 0) scale(${row3.scale.toFixed(3)})`,
+              }}
+            >
+              <h3 className="pew-row-title">Principal Sponsors</h3>
+              <p className="sub">Ninong &amp; Ninang</p>
+              <div className="pew-pair">
+                <div className="pew-seat pew-left">
+                  <ul className="pew-list">
+                    {leftSponsors.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="pew-aisle-gap" aria-hidden />
+                <div className="pew-seat pew-right">
+                  <ul className="pew-list">
+                    {rightSponsors.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="drone-layer"
+            style={{ pointerEvents: row4.active ? "auto" : "none" }}
+          >
+            <div
+              className="aisle-pew-layer"
+              style={{
+                opacity: row4.opacity,
+                transform: `translate3d(0, ${row4.y.toFixed(1)}px, 0) scale(${row4.scale.toFixed(3)})`,
+              }}
+            >
+              <h3 className="pew-row-title">Secondary Sponsors</h3>
+              <div className="pew-center-seat">
+                <Roles roles={SECONDARY_SPONSORS} />
+              </div>
+            </div>
+          </div>
+
+          {/* Layer 6: Arrival at the Altar (Priest, Bride & Groom) */}
+          <div
+            className="aisle-altar-layer"
+            style={{
+              opacity: altarIn,
+              transform: `scale(${altarScale.toFixed(3)})`,
+            }}
+          >
+            <Image
+              className="aisle-altar-img"
+              src="/images/altar-ceremony.png"
+              alt="The bride and groom standing before the priest at the sunlit retablo altar"
+              width={1152}
+              height={864}
+            />
+            <div className="altar-caption" style={{ opacity: altarCaptionOpacity }}>
+              <p className="pew-kicker">At the Altar</p>
+              <h3>Rinel &amp; Angela Kate</h3>
+            </div>
+          </div>
         </div>
       </div>
     </div>

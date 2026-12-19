@@ -308,6 +308,7 @@ body {
   position: relative; height: 360svh;
   background: var(--grain), var(--sheet);
 }
+.drone-track.unified { height: 760svh; }
 .drone-track.reduced { height: auto; }
 .drone-viewport {
   position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h));
