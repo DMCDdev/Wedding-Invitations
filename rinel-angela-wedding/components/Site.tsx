@@ -145,22 +145,15 @@ export default function Site() {
         <section ref={heroRef} id={HOME} className="hero">
           <div className="hero-col">
             <div className="hero-pad">
-              <PaperCopy
-                asH1
-                slot={
-                  <div className="hero-slot-stack">
-                    <Countdown />
-                    {bannerOpen && (
-                      <RsvpBanner
-                        count={attendingCount}
-                        onDismiss={() => setBannerOpen(false)}
-                      />
-                    )}
-                  </div>
-                }
-              />
+              <PaperCopy asH1 slot={<Countdown />} />
             </div>
           </div>
+          {bannerOpen && (
+            <RsvpBanner
+              count={attendingCount}
+              onDismiss={() => setBannerOpen(false)}
+            />
+          )}
         </section>
 
         <Calendar />
