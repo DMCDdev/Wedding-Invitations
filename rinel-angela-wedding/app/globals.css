@@ -409,7 +409,7 @@ body {
 .drone-art-img { width: auto; max-width: min(100%, 38rem); max-height: 82svh; height: auto; mix-blend-mode: multiply; }
 .drone-church { z-index: 2; top: calc(var(--nav-h) + var(--banner-h)); transform-origin: 50% 66%; transition: top 0.25s ease; }
 .drone-title { z-index: 3; top: calc(var(--nav-h) + var(--banner-h)); align-content: start; padding-top: clamp(1rem, 3svh, 2.5rem); transition: top 0.25s ease; }
-.drone-guests { z-index: 4; }
+.drone-guests { z-index: 4; top: calc(var(--nav-h) + var(--banner-h)); transition: top 0.25s ease; }
 .drone-pew-layer { z-index: 6; top: calc(var(--nav-h) + var(--banner-h)); padding-top: 0.75rem; transition: top 0.25s ease; }
 .drone-entourage-intro { z-index: 6; top: calc(var(--nav-h) + var(--banner-h)); transition: top 0.25s ease; }
 .drone-story-overlay { z-index: 8; top: calc(var(--nav-h) + var(--banner-h)); padding: 1rem 1.25rem; transition: top 0.25s ease; }
