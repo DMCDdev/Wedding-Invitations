@@ -1,22 +1,46 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+type ModalState = "closed" | "sending" | "success" | "error";
 
 export default function Rsvp() {
   const [name, setName] = useState("");
   const [attending, setAttending] = useState<"yes" | "no">("yes");
   const [contact, setContact] = useState("");
   const [message, setMessage] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const [modal, setModal] = useState<ModalState>("closed");
+  const [submittedName, setSubmittedName] = useState("");
+  const [submittedAttending, setSubmittedAttending] = useState<"yes" | "no">("yes");
   const [error, setError] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (modal === "closed" || modal === "sending") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeModal();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [modal]);
+
+  function closeModal() {
+    if (modal === "sending") return;
+    if (modal === "success") {
+      setName("");
+      setContact("");
+      setMessage("");
+    }
+    setModal("closed");
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || submitting) return;
-    setSubmitting(true);
+    if (!name.trim() || modal === "sending") return;
+    setSubmittedName(name.trim());
+    setSubmittedAttending(attending);
     setError("");
+    setModal("sending");
 
     try {
       const res = await fetch("/api/rsvp", {
@@ -27,13 +51,13 @@ export default function Rsvp() {
       const data = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !data.ok) {
         setError(data.error || "Something went wrong. Please try again.");
+        setModal("error");
       } else {
-        setSubmitted(true);
+        setModal("success");
       }
     } catch {
       setError("Network error. Please try again or message us on Facebook.");
-    } finally {
-      setSubmitting(false);
+      setModal("error");
     }
   }
 
@@ -71,99 +95,67 @@ export default function Rsvp() {
             </p>
           </div>
 
-          {submitted ? (
-            <div className="rsvp-success" role="status" aria-live="polite">
-              <p className="rsvp-kicker">Thank You, {name}!</p>
-              <p>
-                {attending === "yes"
-                  ? "We have noted your joyful response and cannot wait to celebrate with you."
-                  : "We have noted your response and will miss you on our special day."}
-              </p>
-              <p className="rsvp-sync-note">
-                Your response has been recorded. Thank you!
-              </p>
-              <button
-                type="button"
-                className="rsvp-reset-btn"
-                onClick={() => {
-                  setSubmitted(false);
-                  setName("");
-                  setContact("");
-                  setMessage("");
-                }}
-              >
-                Update Response
-              </button>
+          <form className="rsvp-form" onSubmit={handleSubmit}>
+            <div className="rsvp-field">
+              <label htmlFor="rsvp-name">Full Name</label>
+              <input
+                id="rsvp-name"
+                type="text"
+                required
+                placeholder="Enter your full name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
             </div>
-          ) : (
-            <form className="rsvp-form" onSubmit={handleSubmit}>
-              <div className="rsvp-field">
-                <label htmlFor="rsvp-name">Full Name</label>
-                <input
-                  id="rsvp-name"
-                  type="text"
-                  required
-                  placeholder="Enter your full name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
+
+            <fieldset className="rsvp-attendance">
+              <legend>Will you be attending?</legend>
+              <div className="rsvp-choices">
+                <button
+                  type="button"
+                  className={attending === "yes" ? "rsvp-choice active" : "rsvp-choice"}
+                  aria-pressed={attending === "yes"}
+                  onClick={() => setAttending("yes")}
+                >
+                  Joyfully Accepts
+                </button>
+                <button
+                  type="button"
+                  className={attending === "no" ? "rsvp-choice active" : "rsvp-choice"}
+                  aria-pressed={attending === "no"}
+                  onClick={() => setAttending("no")}
+                >
+                  Regretfully Declines
+                </button>
               </div>
+            </fieldset>
 
-              <fieldset className="rsvp-attendance">
-                <legend>Will you be attending?</legend>
-                <div className="rsvp-choices">
-                  <button
-                    type="button"
-                    className={attending === "yes" ? "rsvp-choice active" : "rsvp-choice"}
-                    aria-pressed={attending === "yes"}
-                    onClick={() => setAttending("yes")}
-                  >
-                    Joyfully Accepts
-                  </button>
-                  <button
-                    type="button"
-                    className={attending === "no" ? "rsvp-choice active" : "rsvp-choice"}
-                    aria-pressed={attending === "no"}
-                    onClick={() => setAttending("no")}
-                  >
-                    Regretfully Declines
-                  </button>
-                </div>
-              </fieldset>
+            <div className="rsvp-field">
+              <label htmlFor="rsvp-contact">Contact Number</label>
+              <input
+                id="rsvp-contact"
+                type="tel"
+                placeholder="e.g. 09XX XXX XXXX"
+                value={contact}
+                onChange={(e) => setContact(e.target.value)}
+              />
+            </div>
 
-              <div className="rsvp-field">
-                <label htmlFor="rsvp-contact">Contact Number</label>
-                <input
-                  id="rsvp-contact"
-                  type="tel"
-                  placeholder="e.g. 09XX XXX XXXX"
-                  value={contact}
-                  onChange={(e) => setContact(e.target.value)}
-                />
-              </div>
+            <div className="rsvp-field">
+              <label htmlFor="rsvp-message">Message or Wishes for the Couple</label>
+              <textarea
+                id="rsvp-message"
+                rows={3}
+                placeholder="Leave a short note for Rinel & Angela Kate..."
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+              />
+            </div>
 
-              <div className="rsvp-field">
-                <label htmlFor="rsvp-message">Message or Wishes for the Couple</label>
-                <textarea
-                  id="rsvp-message"
-                  rows={3}
-                  placeholder="Leave a short note for Rinel & Angela Kate..."
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                />
-              </div>
-
-              {error && (
-                <p className="rsvp-error" role="alert">
-                  {error}
-                </p>
-              )}
-
-              <button type="submit" className="rsvp-submit-btn" disabled={submitting}>
-                {submitting ? "Sending..." : "Send RSVP"}
-              </button>
-            </form>
-          )}
+            <button type="submit" className="rsvp-submit-btn" disabled={modal === "sending"}>
+              Send RSVP
+            </button>
+          </form>
 
           <div className="rsvp-contacts">
             <p className="rsvp-contacts-label">Or confirm directly via Facebook</p>
@@ -188,6 +180,55 @@ export default function Rsvp() {
           </div>
         </div>
       </div>
+
+      {modal !== "closed" && (
+        <div
+          className="rsvp-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-live="polite"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeModal();
+          }}
+        >
+          <div className="rsvp-modal-card">
+            {modal === "sending" && (
+              <>
+                <span className="rsvp-spinner" aria-hidden />
+                <p className="rsvp-kicker">Sending RSVP</p>
+                <p>Please wait a moment while we record your response...</p>
+              </>
+            )}
+
+            {modal === "success" && (
+              <>
+                <p className="rsvp-kicker">Thank You, {submittedName}!</p>
+                <h3>Response Recorded</h3>
+                <span className="story-rule" aria-hidden />
+                <p>
+                  {submittedAttending === "yes"
+                    ? "We have recorded your joyful response and cannot wait to celebrate with you."
+                    : "We have recorded your response and will miss you on our special day."}
+                </p>
+                <button type="button" className="rsvp-submit-btn" onClick={closeModal}>
+                  Done
+                </button>
+              </>
+            )}
+
+            {modal === "error" && (
+              <>
+                <p className="rsvp-kicker">Oops</p>
+                <h3>Could Not Send RSVP</h3>
+                <p>{error}</p>
+                <button type="button" className="rsvp-submit-btn" onClick={closeModal}>
+                  Close
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

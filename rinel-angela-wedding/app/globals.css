@@ -767,6 +767,31 @@ body {
 }
 .rsvp-sync-note { font-size: 0.86rem; color: #7a4b2b; font-style: italic; }
 .rsvp-contacts { margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid rgba(77, 62, 44, 0.16); width: 100%; }
+.rsvp-modal-backdrop {
+  position: fixed; inset: 0; z-index: 40;
+  display: grid; place-items: center; padding: 1.25rem;
+  background: rgba(45, 34, 23, 0.48); backdrop-filter: blur(4px);
+}
+.rsvp-modal-card {
+  width: min(100%, 26rem); padding: 2.2rem 1.75rem;
+  background: var(--grain), var(--sheet);
+  border: 1px solid rgba(77, 62, 44, 0.24);
+  border-top: 3px solid #9f5830;
+  box-shadow: 0 1.4rem 3.2rem rgba(30, 22, 14, 0.28);
+  display: grid; gap: 0.75rem; justify-items: center; text-align: center;
+}
+.rsvp-modal-card h3 {
+  margin: 0; font-family: var(--font-serif), serif; font-weight: 600;
+  font-size: 1.45rem; color: var(--ink);
+}
+.rsvp-modal-card p { margin: 0; font-size: 0.96rem; line-height: 1.65; color: var(--ink); }
+.rsvp-spinner {
+  width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  border: 2.5px solid rgba(159, 88, 48, 0.25);
+  border-top-color: #86462a;
+  animation: rsvpSpin 0.8s linear infinite;
+}
+@keyframes rsvpSpin { to { transform: rotate(360deg); } }
 .rsvp-contacts-label { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7a4b2b; }
 .rsvp-fb-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.35rem; }
 .rsvp-fb-links .venue-map-btn { margin-top: 0.4rem; }
