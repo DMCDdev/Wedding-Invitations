@@ -5,6 +5,7 @@ import Calendar from "./Calendar";
 import Details from "./Details";
 import Gifts from "./Gifts";
 import PaperCopy from "./PaperCopy";
+import Rsvp from "./Rsvp";
 
 const HOME = "r&a-invitation";
 const LINKS = [
@@ -87,10 +88,7 @@ export default function Site() {
 
         <Gifts />
 
-        <section id="rsvp" className="block">
-          <h2>RSVP</h2>
-          <p>More content coming soon.</p>
-        </section>
+        <Rsvp />
       </main>
     </>
   );

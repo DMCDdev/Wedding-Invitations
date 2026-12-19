@@ -666,6 +666,86 @@ body {
   color: var(--ink); text-wrap: balance;
 }
 
+/* rsvp — themed botanical response card */
+.block.rsvp-themed {
+  position: relative; overflow: hidden; justify-items: center;
+  padding: clamp(3.5rem, 8vw, 5.5rem) 1.25rem 6rem;
+  background: var(--grain), var(--sheet);
+}
+.rsvp-card {
+  position: relative; width: min(100%, 50rem); overflow: hidden;
+  padding: clamp(2.6rem, 6vw, 4.4rem) clamp(1.4rem, 5vw, 3.8rem);
+  background: rgba(248, 245, 238, 0.88);
+  border: 1px solid rgba(77, 62, 44, 0.16);
+  box-shadow: 0 1.1rem 2.8rem rgba(77, 62, 44, 0.08), inset 0 0 0 6px rgba(248, 245, 238, 0.65), inset 0 0 0 7px rgba(159, 88, 48, 0.18);
+}
+.rsvp-botanical {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  pointer-events: none; mix-blend-mode: multiply; opacity: 0.68;
+}
+.rsvp-inner {
+  position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center;
+  gap: 0.85rem; max-width: 34rem; margin: 0 auto; padding: 1.2rem 0.75rem;
+  background: radial-gradient(ellipse at center, rgba(248, 245, 238, 0.94) 55%, rgba(248, 245, 238, 0) 100%);
+}
+.rsvp-kicker { margin: 0; font-family: var(--font-script), cursive; font-size: 1.5rem; color: #86462a; }
+.rsvp-themed h2 { font-size: clamp(1.85rem, 4.5vw, 2.5rem); line-height: 1.15; }
+.rsvp-deadline { font-size: 1.08rem; color: #86462a; }
+.rsvp-note { font-size: 0.98rem; line-height: 1.75; color: var(--ink); text-wrap: pretty; }
+.rsvp-policy {
+  width: 100%; margin: 0.35rem 0; padding: 0.95rem 1.15rem;
+  background: rgba(241, 221, 205, 0.42);
+  border-left: 3px solid #9f5830;
+  font-size: 0.92rem; line-height: 1.65; color: var(--ink);
+}
+.rsvp-form {
+  width: 100%; display: grid; gap: 1.1rem; margin-top: 0.6rem; text-align: left;
+  font-family: var(--font-sans), sans-serif;
+}
+.rsvp-field { display: grid; gap: 0.4rem; }
+.rsvp-field label, .rsvp-attendance legend {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #7a4b2b;
+}
+.rsvp-field input, .rsvp-field textarea {
+  width: 100%; padding: 0.7rem 0.85rem; font: inherit; font-size: 0.95rem;
+  color: var(--ink); background: rgba(255, 253, 249, 0.92);
+  border: 1px solid rgba(77, 62, 44, 0.28); border-radius: 0.25rem;
+}
+.rsvp-field input:focus, .rsvp-field textarea:focus {
+  outline: 2px solid #9f5830; outline-offset: 1px; border-color: #9f5830;
+}
+.rsvp-attendance { border: 0; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.rsvp-choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+.rsvp-choice {
+  display: flex; align-items: center; justify-content: center; gap: 0.45rem;
+  padding: 0.7rem 0.8rem; font-size: 0.9rem; cursor: pointer;
+  background: rgba(255, 253, 249, 0.85); border: 1px solid rgba(77, 62, 44, 0.28);
+  border-radius: 0.25rem; transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.rsvp-choice input { accent-color: #86462a; }
+.rsvp-choice.active {
+  background: rgba(241, 221, 205, 0.75); border-color: #86462a; font-weight: 600; color: #5e301b;
+}
+.rsvp-submit-btn, .rsvp-reset-btn {
+  margin-top: 0.35rem; padding: 0.8rem 1.8rem; font: inherit; font-size: 0.95rem;
+  letter-spacing: 0.06em; color: var(--sheet); background: #86462a;
+  border: 1px solid #86462a; cursor: pointer; transition: background 0.2s, transform 0.2s;
+}
+.rsvp-submit-btn:hover, .rsvp-reset-btn:hover { background: #6e371f; transform: translateY(-1px); }
+.rsvp-success {
+  width: 100%; padding: 1.5rem 1.25rem; margin-top: 0.5rem;
+  background: rgba(241, 221, 205, 0.45); border: 1px solid rgba(159, 88, 48, 0.35);
+  display: grid; gap: 0.65rem; justify-items: center;
+}
+.rsvp-sync-note { font-size: 0.86rem; color: #7a4b2b; font-style: italic; }
+.rsvp-contacts { margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid rgba(77, 62, 44, 0.16); width: 100%; }
+.rsvp-contacts-label { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7a4b2b; }
+.rsvp-fb-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.35rem; }
+.rsvp-fb-links .venue-map-btn { margin-top: 0.4rem; }
+@media (max-width: 520px) {
+  .rsvp-choices { grid-template-columns: 1fr; }
+}
+
 @media (min-width: 641px) {
   /* shift left so the "You're Invited!" envelope stays visible */
   .card { translate: -3.5vw 0; }
