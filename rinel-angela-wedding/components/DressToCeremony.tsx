@@ -83,14 +83,14 @@ export default function DressToCeremony() {
   const backScale = 0.88 - smooth(clamp01((p - 0.22) / 0.18)) * 0.08 + flyDownPast * 0.58;
   const backY = 44 + flyDownPast * 120;
 
-  // Beat 2 -> 3 -> 4: Church rises behind the guests' backs, levels out, then doors open & zoom inside
-  const churchRise = smooth(clamp01((p - 0.18) / 0.36));
+  // Beat 2 -> 3 -> 4: Church enlarges prominently behind the guests' backs, levels out, then doors open & zoom inside
+  const churchRise = smooth(clamp01((p - 0.1) / 0.26));
   const enterDoors = smooth(clamp01((p - 0.62) / 0.34));
-  const churchScale = 0.52 + churchRise * 0.52 + enterDoors * 1.85;
-  const churchY = (1 - churchRise) * -48;
-  const churchRotateX = (1 - churchRise) * 14 + tilt.y * -3;
+  const churchScale = 0.78 + churchRise * 0.3 + enterDoors * 1.85;
+  const churchY = (1 - churchRise) * -28;
+  const churchRotateX = (1 - churchRise) * 10 + tilt.y * -3;
   const churchRotateY = tilt.x * 4;
-  const churchOpacity = smooth(clamp01((p - 0.16) / 0.18)) * (1 - smooth(clamp01((p - 0.86) / 0.14)));
+  const churchOpacity = smooth(clamp01((p - 0.1) / 0.14)) * (1 - smooth(clamp01((p - 0.86) / 0.14)));
 
   // Floating Ceremony Venue title on top of the church
   const titleIn = smooth(clamp01((p - 0.34) / 0.16));
