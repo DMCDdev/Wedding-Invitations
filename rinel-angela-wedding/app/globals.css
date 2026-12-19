@@ -565,7 +565,11 @@ body {
   box-shadow: 0 0.75rem 1.8rem rgba(77, 62, 44, 0.12);
 }
 @media (max-width: 640px) {
-  .drone-title { padding-top: 0.6rem; }
+  .drone-church { padding: 0; }
+  .church-portal-stage { width: 118vw; max-width: none; }
+  .drone-guests { padding: 0 0.5rem; }
+  .art-stage { width: 92vw; }
+  .drone-title { padding-top: clamp(1.2rem, 4svh, 2.5rem); }
   .drone-title .ceremony-foreground { padding: 0.85rem 1.1rem; }
   .drone-title .venue-map-btn { margin-top: 0.65rem; padding: 0.5rem 1.1rem; font-size: 0.8rem; }
   .drone-pew-layer { padding: 0.5rem 0.75rem; }
