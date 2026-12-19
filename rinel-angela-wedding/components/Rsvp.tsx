@@ -8,12 +8,33 @@ export default function Rsvp() {
   const [attending, setAttending] = useState<"yes" | "no">("yes");
   const [contact, setContact] = useState("");
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim()) return;
-    setSubmitted(true);
+    if (!name.trim() || submitting) return;
+    setSubmitting(true);
+    setError("");
+
+    try {
+      const res = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, attending, contact, message }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setError(data.error || "Something went wrong. Please try again.");
+      } else {
+        setSubmitted(true);
+      }
+    } catch {
+      setError("Network error. Please try again or message us on Facebook.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -59,8 +80,7 @@ export default function Rsvp() {
                   : "We have noted your response and will miss you on our special day."}
               </p>
               <p className="rsvp-sync-note">
-                (Online form sync is coming soon — please also send a quick confirmation to Angela Kate
-                or Rinel on Facebook below.)
+                Your response has been recorded. Thank you!
               </p>
               <button
                 type="button"
@@ -133,8 +153,14 @@ export default function Rsvp() {
                 />
               </div>
 
-              <button type="submit" className="rsvp-submit-btn">
-                Send RSVP
+              {error && (
+                <p className="rsvp-error" role="alert">
+                  {error}
+                </p>
+              )}
+
+              <button type="submit" className="rsvp-submit-btn" disabled={submitting}>
+                {submitting ? "Sending..." : "Send RSVP"}
               </button>
             </form>
           )}
