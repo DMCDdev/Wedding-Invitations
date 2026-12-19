@@ -9,6 +9,7 @@ import {
   GROOM_SIDE,
   PARENTS,
   PRINCIPAL_SPONSORS,
+  RECEPTION,
   SECONDARY_SPONSORS,
   type Role,
 } from "@/lib/content";
@@ -107,59 +108,81 @@ export default function DressToCeremony() {
   const leftSponsors = PRINCIPAL_SPONSORS.filter((_, i) => i % 2 === 0);
   const rightSponsors = PRINCIPAL_SPONSORS.filter((_, i) => i % 2 === 1);
 
-  // --- ACT 1: Front Guests -> Rear-View Guests on Church Pavement (0.00 -> 0.28) ---
-  const flipToBack = smooth(clamp01((p - 0.05) / 0.08));
+  // --- ACT 1: Front Guests -> Rear-View Guests on Church Pavement (0.00 -> 0.19) ---
+  const flipToBack = smooth(clamp01((p - 0.03) / 0.05));
   const frontOpacity = 1 - flipToBack;
   const frontScale = 1 - flipToBack * 0.12;
   const frontY = flipToBack * 18;
 
-  const backIn = smooth(clamp01((p - 0.07) / 0.07));
-  const flyDownPast = smooth(clamp01((p - 0.2) / 0.1));
-  const backOpacity = backIn * (1 - smooth(clamp01((p - 0.22) / 0.08)));
-  const backScale = 0.74 - smooth(clamp01((p - 0.11) / 0.09)) * 0.08 + flyDownPast * 0.62;
+  const backIn = smooth(clamp01((p - 0.05) / 0.05));
+  const flyDownPast = smooth(clamp01((p - 0.14) / 0.07));
+  const backOpacity = backIn * (1 - smooth(clamp01((p - 0.15) / 0.06)));
+  const backScale = 0.74 - smooth(clamp01((p - 0.08) / 0.06)) * 0.08 + flyDownPast * 0.62;
   const backY = 92 + flyDownPast * 125;
 
-  // --- ACT 2: Church Enlarges -> Floating Venue Text -> Doors Open & Enter (0.06 -> 0.48) ---
-  const churchRise = smooth(clamp01((p - 0.06) / 0.15));
-  const enterDoors = smooth(clamp01((p - 0.36) / 0.13));
+  // --- ACT 2: Church Enlarges -> Floating Venue Text -> Doors Open & Enter (0.04 -> 0.34) ---
+  const churchRise = smooth(clamp01((p - 0.04) / 0.1));
+  const enterDoors = smooth(clamp01((p - 0.25) / 0.09));
   const churchScale = 0.86 + churchRise * 0.34 + enterDoors * 1.95;
   const churchY = (1 - churchRise) * -16;
   const churchRotateX = (1 - churchRise) * 12 + tilt.y * -3;
   const churchRotateY = tilt.x * 4;
-  const churchOpacity = smooth(clamp01((p - 0.05) / 0.07)) * (1 - smooth(clamp01((p - 0.43) / 0.07)));
+  const churchOpacity = smooth(clamp01((p - 0.03) / 0.05)) * (1 - smooth(clamp01((p - 0.3) / 0.05)));
 
-  const titleIn = smooth(clamp01((p - 0.12) / 0.07));
-  const titleOut = 1 - smooth(clamp01((p - 0.36) / 0.06));
+  const titleIn = smooth(clamp01((p - 0.08) / 0.05));
+  const titleOut = 1 - smooth(clamp01((p - 0.25) / 0.04));
   const titleOpacity = titleIn * titleOut;
-  const titleY = (1 - titleIn) * 18 - smooth(clamp01((p - 0.36) / 0.06)) * 24;
+  const titleY = (1 - titleIn) * 18 - smooth(clamp01((p - 0.25) / 0.04)) * 24;
 
-  const doorOpen = smooth(clamp01((p - 0.33) / 0.11));
+  const doorOpen = smooth(clamp01((p - 0.23) / 0.08));
   const doorAngle = doorOpen * 115;
 
-  // --- ACT 3: Full-Background 16:9 Watercolor Interior Carpet Walk (0.38 -> 0.88) ---
-  const interiorIn = smooth(clamp01((p - 0.38) / 0.11));
-  const interiorOut = 1 - smooth(clamp01((p - 0.82) / 0.08));
-  const walkT = smooth(clamp01((p - 0.42) / 0.44));
-  const stepBob = reducedMotion ? 0 : Math.sin(walkT * Math.PI * 10) * 4 * (1 - clamp01((p - 0.8) / 0.08));
-  const stepSway = reducedMotion ? 0 : Math.cos(walkT * Math.PI * 5) * 2.5 * (1 - clamp01((p - 0.8) / 0.08));
+  // --- ACT 3: Full-Background 16:9 Watercolor Interior Carpet Walk (0.27 -> 0.62) ---
+  const interiorIn = smooth(clamp01((p - 0.27) / 0.07));
+  const interiorOut = 1 - smooth(clamp01((p - 0.58) / 0.06));
+  const walkT = smooth(clamp01((p - 0.3) / 0.3));
+  const stepBob = reducedMotion ? 0 : Math.sin(walkT * Math.PI * 10) * 4 * (1 - clamp01((p - 0.56) / 0.06));
+  const stepSway = reducedMotion ? 0 : Math.cos(walkT * Math.PI * 5) * 2.5 * (1 - clamp01((p - 0.56) / 0.06));
   const interiorScale = 1.0 + walkT * 0.72;
   const interiorOpacity = interiorIn * 0.9 * interiorOut;
 
-  // Entourage intro right upon stepping inside (0.40 -> 0.50), then 4 Pew Stops along the carpet
-  const entourageIntroIn = smooth(clamp01((p - 0.4) / 0.05));
-  const entourageIntroOut = 1 - smooth(clamp01((p - 0.48) / 0.05));
+  // Entourage intro upon stepping inside, then 4 Pew Stops along the carpet
+  const entourageIntroIn = smooth(clamp01((p - 0.28) / 0.04));
+  const entourageIntroOut = 1 - smooth(clamp01((p - 0.34) / 0.04));
   const entourageIntroOpacity = entourageIntroIn * entourageIntroOut;
-  const entourageIntroY = (1 - entourageIntroIn) * 20 - smooth(clamp01((p - 0.48) / 0.05)) * 24;
+  const entourageIntroY = (1 - entourageIntroIn) * 20 - smooth(clamp01((p - 0.34) / 0.04)) * 24;
 
-  const row1 = pewWindow(p, 0.49, 0.04, 0.55, 0.59);
-  const row2 = pewWindow(p, 0.57, 0.04, 0.65, 0.69);
-  const row3 = pewWindow(p, 0.67, 0.04, 0.74, 0.78);
-  const row4 = pewWindow(p, 0.76, 0.04, 0.81, 0.85);
+  const row1 = pewWindow(p, 0.34, 0.03, 0.39, 0.42);
+  const row2 = pewWindow(p, 0.41, 0.03, 0.47, 0.5);
+  const row3 = pewWindow(p, 0.48, 0.03, 0.53, 0.56);
+  const row4 = pewWindow(p, 0.54, 0.03, 0.58, 0.61);
 
-  // --- ACT 4: Full-Screen Altar with Priest, Bride & Groom (0.84 -> 1.00) ---
-  const altarIn = smooth(clamp01((p - 0.84) / 0.1));
-  const altarScale = 1.0 + altarIn * 0.06;
-  const altarCaptionOpacity = smooth(clamp01((p - 0.9) / 0.08));
+  // --- ACT 4: Full-Screen Altar with Priest, Bride & Groom (0.59 -> 0.70) ---
+  const altarIn = smooth(clamp01((p - 0.59) / 0.06));
+  const altarOut = 1 - smooth(clamp01((p - 0.67) / 0.05));
+  const altarOpacity = altarIn * altarOut;
+  const altarScale = 1.0 + altarIn * 0.08;
+
+  // --- ACT 5: Groom May Now Kiss the Bride + Our Story in front (0.67 -> 0.83) ---
+  const kissIn = smooth(clamp01((p - 0.67) / 0.06));
+  const kissOut = 1 - smooth(clamp01((p - 0.79) / 0.05));
+  const kissOpacity = kissIn * kissOut;
+  const kissScale = 1.0 + smooth(clamp01((p - 0.67) / 0.16)) * 0.08;
+
+  const storyIn = smooth(clamp01((p - 0.69) / 0.05));
+  const storyOut = 1 - smooth(clamp01((p - 0.78) / 0.05));
+  const storyOpacity = storyIn * storyOut;
+  const storyY = (1 - storyIn) * 24 - smooth(clamp01((p - 0.78) / 0.05)) * 24;
+
+  // --- ACT 6: Outside Church Celebration (0.79 -> 0.91) ---
+  const celebIn = smooth(clamp01((p - 0.79) / 0.06));
+  const celebOut = 1 - smooth(clamp01((p - 0.88) / 0.05));
+  const celebOpacity = celebIn * celebOut;
+  const celebScale = 1.02 + smooth(clamp01((p - 0.79) / 0.13)) * 0.08;
+
+  // --- ACT 7: Transition to Reception Venue (0.88 -> 1.00) ---
+  const recepIn = smooth(clamp01((p - 0.88) / 0.07));
+  const recepScale = 1.0 + recepIn * 0.06;
 
   return (
     <div className="dress-ceremony-journey">
@@ -194,13 +217,16 @@ export default function DressToCeremony() {
         </p>
       </section>
 
-      {/* ONE Continuous Sticky 3D Drone Camera Track (Outside -> Inside -> Full-Screen Altar) */}
+      {/* ONE Continuous Sticky 3D Drone Camera Track (Dress Code -> Church -> Altar -> Kiss & Story -> Celebration -> Reception) */}
       <div
         ref={trackRef}
-        className={reducedMotion ? "drone-track unified reduced" : "drone-track unified"}
+        className={reducedMotion ? "drone-track unified-full reduced" : "drone-track unified-full"}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
       >
+        {/* Scroll anchor for #our-story */}
+        <div id="our-story" className="story-anchor" aria-hidden />
+
         <div className="drone-viewport">
           {/* Layer 1: Full-Background 16:9 Watercolor Church Interior Carpet Walk */}
           <div
@@ -407,25 +433,125 @@ export default function DressToCeremony() {
             </div>
           </div>
 
-          {/* Layer 6: Contained Altar with Priest, Bride & Groom + Clean Caption Below */}
+          {/* Layer 6: Full-Screen Altar with Priest, Bride & Groom */}
           <div
-            className="aisle-altar-layer"
-            aria-hidden={altarIn < 0.05}
+            className="scene-full-layer"
+            aria-hidden={altarOpacity < 0.05}
             style={{
-              opacity: altarIn,
+              opacity: altarOpacity,
               transform: `scale(${altarScale.toFixed(3)})`,
             }}
           >
             <Image
-              className="aisle-altar-img"
+              className="scene-full-img"
               src="/images/altar-ceremony.png"
               alt="The bride and groom standing before the priest at the sunlit retablo altar"
               width={1152}
               height={864}
             />
-            <div className="altar-caption" style={{ opacity: altarCaptionOpacity }}>
+            <div className="scene-bottom-caption">
               <p className="pew-kicker">At the Altar</p>
               <h3>Rinel &amp; Angela Kate</h3>
+              <p className="ai-disclaimer">
+                Note: AI-generated artistic illustration — not the real Rinel &amp; Angela Kate.
+              </p>
+            </div>
+          </div>
+
+          {/* Layer 7: Groom Kisses the Bride + Our Story in Front */}
+          <div
+            className="scene-full-layer"
+            aria-hidden={kissOpacity < 0.05}
+            style={{
+              opacity: kissOpacity,
+              transform: `scale(${kissScale.toFixed(3)})`,
+            }}
+          >
+            <Image
+              className="scene-full-img scene-soft"
+              src="/images/altar-kiss.jpg"
+              alt="The groom kissing the bride at the sunlit altar"
+              width={1344}
+              height={756}
+            />
+          </div>
+
+          <div
+            className="drone-layer drone-story-overlay"
+            aria-hidden={storyOpacity < 0.05}
+            style={{
+              opacity: storyOpacity,
+              transform: `translate3d(0, ${storyY.toFixed(1)}px, 0)`,
+              pointerEvents: storyOpacity > 0.2 ? "auto" : "none",
+            }}
+          >
+            <div className="story-overlay-card">
+              <p className="story-kicker">Our Story</p>
+              <h2>The Beginning of Forever</h2>
+              <span className="story-rule" aria-hidden />
+              <p className="story-lead">
+                &ldquo;Some beginnings are beautiful, but the ones that lead to forever are truly special.&rdquo;
+              </p>
+              <p>
+                With grateful hearts and surrounded by the love of our family and friends, we invite you to
+                celebrate the beginning of our new chapter together.
+              </p>
+              <p>
+                As we exchange our vows and promise a lifetime of love and commitment, your presence will make
+                this day even more meaningful.
+              </p>
+              <p className="story-sign">Rinel &amp; Angela Kate</p>
+              <p className="ai-disclaimer">
+                Note: Background illustration is AI-generated — not the real Rinel &amp; Angela Kate.
+              </p>
+            </div>
+          </div>
+
+          {/* Layer 8: Outside Church Celebration */}
+          <div
+            className="scene-full-layer"
+            aria-hidden={celebOpacity < 0.05}
+            style={{
+              opacity: celebOpacity,
+              transform: `scale(${celebScale.toFixed(3)})`,
+            }}
+          >
+            <Image
+              className="scene-full-img"
+              src="/images/church-celebration.jpg"
+              alt="The newlywed couple celebrating outside Our Lady of Fatima Parish"
+              width={1344}
+              height={756}
+            />
+            <div className="scene-bottom-caption">
+              <p className="pew-kicker">Just Married</p>
+              <h3>Rinel &amp; Angela Kate</h3>
+              <p className="ai-disclaimer">
+                Note: AI-generated artistic illustration — not the real Rinel &amp; Angela Kate.
+              </p>
+            </div>
+          </div>
+
+          {/* Layer 9: Transition to Reception Venue */}
+          <div
+            className="scene-full-layer scene-reception"
+            aria-hidden={recepIn < 0.05}
+            style={{
+              opacity: recepIn,
+              transform: `scale(${recepScale.toFixed(3)})`,
+            }}
+          >
+            <Image
+              className="scene-full-img scene-soft"
+              src="/images/reception-venue.jpg"
+              alt="Watercolor illustration of Diocesan Pastoral Center reception venue"
+              width={1344}
+              height={756}
+            />
+            <div className="ceremony-foreground reception-foreground">
+              <h2>Reception Venue</h2>
+              <p className="venue-name">{RECEPTION.name}</p>
+              <p className="venue-place">{RECEPTION.place}</p>
             </div>
           </div>
         </div>
