@@ -461,7 +461,7 @@ export default function DressToCeremony() {
               <p className="pew-kicker">At the Altar</p>
               <h3>Rinel &amp; Angela Kate</h3>
               <p className="ai-disclaimer">
-                Note: AI-generated artistic illustration — not the real Rinel &amp; Angela Kate.
+                Note: AI-generated artistic illustration.
               </p>
             </div>
           </div>
@@ -510,7 +510,7 @@ export default function DressToCeremony() {
               </p>
               <p className="story-sign">Rinel &amp; Angela Kate</p>
               <p className="ai-disclaimer">
-                Note: Background illustration is AI-generated — not the real Rinel &amp; Angela Kate.
+                Note: Background illustration is AI-generated.
               </p>
             </div>
           </div>
@@ -535,7 +535,7 @@ export default function DressToCeremony() {
               <p className="pew-kicker">Just Married</p>
               <h3>Rinel &amp; Angela Kate</h3>
               <p className="ai-disclaimer">
-                Note: AI-generated artistic illustration — not the real Rinel &amp; Angela Kate.
+                Note: AI-generated artistic illustration.
               </p>
             </div>
           </div>
