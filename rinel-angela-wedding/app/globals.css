@@ -565,10 +565,24 @@ body {
   box-shadow: 0 0.75rem 1.8rem rgba(77, 62, 44, 0.12);
 }
 @media (max-width: 640px) {
-  .pew-pair { grid-template-columns: 1fr; gap: 0.75rem; }
-  .pew-left, .pew-right { transform: none; }
+  .drone-title { padding-top: 0.6rem; }
+  .drone-title .ceremony-foreground { padding: 0.85rem 1.1rem; }
+  .drone-title .venue-map-btn { margin-top: 0.65rem; padding: 0.5rem 1.1rem; font-size: 0.8rem; }
+  .drone-pew-layer { padding: 0.5rem 0.75rem; }
+  .aisle-pew-layer { width: 100%; max-height: calc(100svh - var(--nav-h) - 1.5rem); padding: 0.25rem 0; }
+  .pew-row-title { font-size: 0.98rem; padding: 0.25rem 0.95rem; margin-bottom: 0.55rem; }
+  .pew-pair { grid-template-columns: 1fr; gap: 0.55rem; }
+  .pew-left, .pew-right { transform: none; border-radius: 0.35rem; }
   .pew-aisle-gap { display: none; }
-  .aisle-pew-layer { max-height: calc(100svh - var(--nav-h) - 6.5rem); }
+  .pew-seat { padding: 0.75rem 0.85rem; }
+  .pew-seat h4 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .pew-seat .roles { gap: 0.45rem; }
+  .pew-seat .role dt { font-size: 0.64rem; letter-spacing: 0.14em; }
+  .pew-seat .role dd { font-size: 0.82rem; line-height: 1.28; margin-top: 0.15rem; }
+  .pew-list { gap: 0.24rem; font-size: 0.8rem; line-height: 1.26; }
+  .aisle-watercolor-img { opacity: 0.52; object-position: 50% 58%; }
+  .story-overlay-card { padding: 1.15rem 1rem; gap: 0.5rem; }
+  .story-overlay-card p { font-size: 0.88rem; line-height: 1.55; }
 }
 .venue-name { margin: 0; font-family: var(--font-serif), serif; font-size: clamp(1.3rem, 3.2vw, 1.8rem); }
 .venue-place { margin: 0.5rem 0 0; font-size: 1rem; }
