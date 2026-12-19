@@ -362,7 +362,7 @@ body {
 .drone-guests { z-index: 4; }
 .drone-pew-layer { z-index: 6; padding-top: 1.5rem; }
 .drone-entourage-intro { z-index: 6; }
-.drone-story-overlay { z-index: 8; padding: 1.25rem; }
+.drone-story-overlay { z-index: 8; top: var(--nav-h); padding: 1rem 1.25rem; }
 
 /* Full-screen story scenes: Altar -> Kiss -> Celebration -> Reception */
 .scene-full-layer {
