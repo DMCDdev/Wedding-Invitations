@@ -377,8 +377,7 @@ export default function DressToCeremony() {
                 transform: `translate3d(0, ${row3.y.toFixed(1)}px, 0) scale(${row3.scale.toFixed(3)})`,
               }}
             >
-              <h3 className="pew-row-title">Principal Sponsors</h3>
-              <p className="sub">Ninong &amp; Ninang</p>
+              <h3 className="pew-row-title">Principal Sponsors &middot; Ninong &amp; Ninang</h3>
               <div className="pew-pair">
                 <div className="pew-seat pew-left">
                   <ul className="pew-list">
