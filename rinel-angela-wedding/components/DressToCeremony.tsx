@@ -70,33 +70,38 @@ export default function DressToCeremony() {
     setTilt({ x: 0, y: 0 });
   }
 
-  // Shot 1 (0.00 -> 0.40): Drone flies past/behind the foreground guests toward the church ahead
-  const passGuests = smooth(clamp01(p / 0.4));
-  const guestsScale = 1 + passGuests * 0.72;
-  const guestsY = passGuests * 95;
-  const guestsOpacity = 1 - smooth(clamp01((p - 0.18) / 0.22));
+  // Beat 1 -> 2 (0.00 -> 0.28): Front guests -> Drone flies up & behind to show rear-view guests
+  const flipToBack = smooth(clamp01((p - 0.1) / 0.16));
+  const frontOpacity = 1 - flipToBack;
+  const frontScale = 1 - flipToBack * 0.12;
+  const frontY = flipToBack * 18;
 
-  // Shot 2 (0.00 -> 0.52): Church is visible in distance behind guests, then rises into full view
-  const approachChurch = smooth(clamp01(p / 0.48));
-  // Shot 3 (0.54 -> 0.96): Drone zooms straight into the open doorway
-  const enterDoors = smooth(clamp01((p - 0.54) / 0.42));
+  // Rear-view guests appear as drone climbs behind them (0.16 -> 0.44), then drone flies down past them (0.42 -> 0.62)
+  const backIn = smooth(clamp01((p - 0.14) / 0.14));
+  const flyDownPast = smooth(clamp01((p - 0.4) / 0.22));
+  const backOpacity = backIn * (1 - smooth(clamp01((p - 0.46) / 0.16)));
+  const backScale = 0.88 - smooth(clamp01((p - 0.22) / 0.18)) * 0.08 + flyDownPast * 0.58;
+  const backY = 44 + flyDownPast * 120;
 
-  const churchScale = 0.56 + approachChurch * 0.46 + enterDoors * 1.85;
-  const churchY = (1 - approachChurch) * -36;
-  const churchRotateX = (1 - approachChurch) * 12 + tilt.y * -3;
+  // Beat 2 -> 3 -> 4: Church rises behind the guests' backs, levels out, then doors open & zoom inside
+  const churchRise = smooth(clamp01((p - 0.18) / 0.36));
+  const enterDoors = smooth(clamp01((p - 0.62) / 0.34));
+  const churchScale = 0.52 + churchRise * 0.52 + enterDoors * 1.85;
+  const churchY = (1 - churchRise) * -48;
+  const churchRotateX = (1 - churchRise) * 14 + tilt.y * -3;
   const churchRotateY = tilt.x * 4;
-  const churchOpacity = (0.42 + approachChurch * 0.58) * (1 - smooth(clamp01((p - 0.85) / 0.15)));
+  const churchOpacity = smooth(clamp01((p - 0.16) / 0.18)) * (1 - smooth(clamp01((p - 0.86) / 0.14)));
 
   // Floating Ceremony Venue title on top of the church
-  const titleIn = smooth(clamp01((p - 0.24) / 0.18));
-  const titleOut = 1 - smooth(clamp01((p - 0.58) / 0.16));
+  const titleIn = smooth(clamp01((p - 0.34) / 0.16));
+  const titleOut = 1 - smooth(clamp01((p - 0.64) / 0.14));
   const titleOpacity = titleIn * titleOut;
-  const titleY = (1 - titleIn) * 20 - smooth(clamp01((p - 0.58) / 0.16)) * 26;
+  const titleY = (1 - titleIn) * 20 - smooth(clamp01((p - 0.64) / 0.14)) * 24;
 
-  // Arched doors open + interior zooms forward from inside
-  const doorOpen = smooth(clamp01((p - 0.48) / 0.26));
+  // Arched doors open + interior zooms forward
+  const doorOpen = smooth(clamp01((p - 0.56) / 0.24));
   const doorAngle = doorOpen * 115;
-  const interiorIn = smooth(clamp01((p - 0.62) / 0.34));
+  const interiorIn = smooth(clamp01((p - 0.68) / 0.3));
   const interiorScale = 0.58 + interiorIn * 0.46;
 
   return (
@@ -211,12 +216,12 @@ export default function DressToCeremony() {
             </div>
           </div>
 
-          {/* Layer 4: Foreground Guests (drone flies past them toward the church) */}
+          {/* Layer 4a: Foreground Guests (Front View) */}
           <div
             className="drone-layer drone-guests"
             style={{
-              opacity: guestsOpacity,
-              transform: `translate3d(${(tilt.x * 8).toFixed(1)}px, ${guestsY.toFixed(1)}px, 0) scale(${guestsScale.toFixed(3)})`,
+              opacity: frontOpacity,
+              transform: `translate3d(${(tilt.x * 8).toFixed(1)}px, ${frontY.toFixed(1)}px, 0) scale(${frontScale.toFixed(3)})`,
             }}
           >
             <div className="art-stage guests-stage">
@@ -231,12 +236,34 @@ export default function DressToCeremony() {
             </div>
           </div>
 
-          <p className="drone-cue" aria-hidden style={{ opacity: p < 0.88 ? 0.78 : 0 }}>
-            {p < 0.28
-              ? "Scroll to fly past the guests toward the church"
-              : p < 0.56
-                ? "Approaching Our Lady of Fatima Parish"
-                : "Opening the doors — stepping inside"}
+          {/* Layer 4b: Guests Seen From Behind (drone flies up behind them toward the church) */}
+          <div
+            className="drone-layer drone-guests"
+            aria-hidden
+            style={{
+              opacity: backOpacity,
+              transform: `translate3d(${(tilt.x * 6).toFixed(1)}px, ${backY.toFixed(1)}px, 0) scale(${backScale.toFixed(3)})`,
+            }}
+          >
+            <div className="art-stage guests-stage">
+              <Image
+                className="art-img"
+                src="/images/dress-code-guests-back.png"
+                alt=""
+                width={1152}
+                height={864}
+              />
+            </div>
+          </div>
+
+          <p className="drone-cue" aria-hidden style={{ opacity: p < 0.9 ? 0.78 : 0 }}>
+            {p < 0.16
+              ? "Scroll to follow the guests"
+              : p < 0.44
+                ? "Rising behind the guests toward the parish"
+                : p < 0.66
+                  ? "Descending to Our Lady of Fatima Parish"
+                  : "Opening the doors — stepping inside"}
           </p>
         </div>
       </div>
