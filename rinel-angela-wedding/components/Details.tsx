@@ -1,5 +1,6 @@
 import { RECEPTION } from "@/lib/content";
 import DressToCeremony from "./DressToCeremony";
+import OurStory from "./OurStory";
 
 function Venue({ title, venue }: { title: string; venue: { name: string; place: string } }) {
   return (
@@ -15,6 +16,7 @@ export default function Details() {
   return (
     <div id="details" className="details">
       <DressToCeremony />
+      <OurStory />
       <Venue title="Reception Venue" venue={RECEPTION} />
     </div>
   );
