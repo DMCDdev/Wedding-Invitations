@@ -122,8 +122,8 @@ export default function DressToCeremony() {
   // --- ACT 2: Church Enlarges -> Floating Venue Text -> Doors Open & Enter (0.04 -> 0.31) ---
   const churchRise = smooth(clamp01((p - 0.04) / 0.1));
   const enterDoors = smooth(clamp01((p - 0.23) / 0.08));
-  const churchScale = 0.86 + churchRise * 0.34 + enterDoors * 2.4;
-  const churchY = (1 - churchRise) * -16;
+  const churchScale = 0.86 + churchRise * 0.34 + enterDoors * 2.8;
+  const churchY = (1 - churchRise) * -16 + enterDoors * 32;
   const churchRotateX = (1 - churchRise) * 12 + tilt.y * -3;
   const churchRotateY = tilt.x * 4;
   const churchOpacity = smooth(clamp01((p - 0.03) / 0.05)) * (1 - smooth(clamp01((p - 0.27) / 0.04)));
@@ -136,8 +136,8 @@ export default function DressToCeremony() {
   const doorOpen = smooth(clamp01((p - 0.21) / 0.07));
   const doorAngle = doorOpen * 115;
 
-  // --- ACT 3: Full-Background 16:9 Watercolor Interior Carpet Walk (0.27 -> 0.62) ---
-  const interiorIn = smooth(clamp01((p - 0.27) / 0.05));
+  // --- ACT 3: Full-Background 16:9 Watercolor Interior Carpet Walk (0.285 -> 0.62) ---
+  const interiorIn = smooth(clamp01((p - 0.285) / 0.045));
   const interiorOut = 1 - smooth(clamp01((p - 0.58) / 0.06));
   const walkT = smooth(clamp01((p - 0.31) / 0.29));
   const stepBob = reducedMotion ? 0 : Math.sin(walkT * Math.PI * 10) * 4 * (1 - clamp01((p - 0.56) / 0.06));
