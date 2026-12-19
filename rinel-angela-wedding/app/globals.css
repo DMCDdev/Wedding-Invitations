@@ -387,62 +387,18 @@ body {
   -webkit-mask-image: radial-gradient(ellipse 90% 92% at 50% 50%, #000 60%, transparent 100%);
   mask-image: radial-gradient(ellipse 90% 92% at 50% 50%, #000 60%, transparent 100%);
 }
-/* 3D Perspective Church Corridor (moving carpet tiles + passing pews) */
-.aisle-3d-stage {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
-  will-change: opacity, transform;
+/* Watercolor Church Interior Aisle Walk */
+.aisle-watercolor-stage {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  display: grid; place-items: center;
+  transform-origin: 50% 42%; will-change: opacity, transform;
+  -webkit-mask-image: radial-gradient(ellipse 84% 90% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 90% at 50% 50%, #000 58%, transparent 100%);
 }
-.aisle-3d-backdrop {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  transform-origin: 50% 42%; will-change: transform;
-  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 46%, #000 54%, transparent 100%);
-  mask-image: radial-gradient(ellipse 88% 88% at 50% 46%, #000 54%, transparent 100%);
+.aisle-watercolor-img {
+  width: min(100vw, 66rem); height: 100%; object-fit: cover; object-position: 50% 45%;
+  display: block; mix-blend-mode: multiply; opacity: 0.72;
 }
-.aisle-3d-backdrop .aisle-bg-img {
-  width: min(104vw, 50rem); max-height: 92svh; height: auto; object-fit: contain;
-  display: block; mix-blend-mode: multiply; opacity: 0.62;
-}
-.aisle-3d-world {
-  position: absolute; inset: 0;
-  perspective: 720px; perspective-origin: 50% 48%;
-  transform-style: preserve-3d;
-}
-.aisle-3d-floor {
-  position: absolute; left: 50%; top: 48%; width: min(56vw, 24rem); height: 140svh;
-  translate: -50% -18%;
-  transform-origin: 50% 0%;
-  transform: rotateX(78deg);
-  background-color: rgba(241, 221, 205, 0.35);
-  background-image:
-    linear-gradient(90deg, rgba(159, 88, 48, 0.25) 0, rgba(159, 88, 48, 0.25) 3px, transparent 3px, transparent calc(100% - 3px), rgba(159, 88, 48, 0.25) calc(100% - 3px)),
-    repeating-linear-gradient(180deg, rgba(77, 62, 44, 0.12) 0, rgba(77, 62, 44, 0.12) 2px, transparent 2px, transparent 72px);
-  background-size: 100% 72px, 100% 72px;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 88%, transparent 100%);
-}
-.aisle-3d-pew-pair {
-  position: absolute; left: 50%; top: 58%; width: min(92vw, 48rem); height: 8rem;
-  translate: -50% -50%;
-  display: flex; justify-content: space-between; align-items: flex-end;
-  pointer-events: none; will-change: transform, opacity;
-}
-.pew-3d-wing { position: relative; width: 28%; height: 100%; }
-.pew-3d-bench {
-  position: absolute; bottom: 0; left: 0; right: 0; height: 68%;
-  background: linear-gradient(180deg, rgba(190, 146, 104, 0.42) 0%, rgba(145, 103, 66, 0.55) 100%);
-  border: 1px solid rgba(77, 62, 44, 0.32);
-  border-top: 3px solid rgba(134, 70, 42, 0.55);
-}
-.pew-3d-l .pew-3d-bench { border-radius: 0.35rem 0.6rem 0.15rem 0.15rem; }
-.pew-3d-r .pew-3d-bench { border-radius: 0.6rem 0.35rem 0.15rem 0.15rem; }
-.pew-3d-bow {
-  position: absolute; top: 24%; width: 1.2rem; height: 1.8rem;
-  border-radius: 50% 50% 25% 25%;
-  background: rgba(241, 221, 205, 0.78);
-  border: 1px solid rgba(159, 88, 48, 0.45);
-}
-.pew-3d-l .pew-3d-bow { right: -0.45rem; }
-.pew-3d-r .pew-3d-bow { left: -0.45rem; }
 .aisle-altar-layer {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center; padding: 1.5rem;
@@ -469,7 +425,7 @@ body {
   font-size: 1.4rem; color: var(--ink);
 }
 .aisle-pew-layer {
-  position: relative; z-index: 3; width: min(94%, 56rem);
+  position: relative; z-index: 5; width: min(94%, 56rem);
   max-height: calc(100svh - var(--nav-h) - 8rem); overflow-y: auto;
   padding: 0.5rem 0.25rem; will-change: transform, opacity;
   scrollbar-width: none;

@@ -12,7 +12,6 @@ import {
   SECONDARY_SPONSORS,
   type Role,
 } from "@/lib/content";
-import AisleCorridor3D from "./AisleCorridor3D";
 
 const SWATCH_NAMES: Record<string, string> = {
   "#d6bd9f": "Warm Sand",
@@ -137,11 +136,14 @@ export default function DressToCeremony() {
   const doorOpen = smooth(clamp01((p - 0.33) / 0.11));
   const doorAngle = doorOpen * 115;
 
-  // --- ACT 3: Continuous 3D Interior Carpet Walk (0.38 -> 0.88) ---
+  // --- ACT 3: Continuous Watercolor Interior Carpet Walk (0.38 -> 0.88) ---
   const interiorIn = smooth(clamp01((p - 0.38) / 0.11));
   const interiorOut = 1 - smooth(clamp01((p - 0.82) / 0.08));
   const walkT = smooth(clamp01((p - 0.42) / 0.44));
-  const interiorOpacity = interiorIn * 0.85 * interiorOut;
+  const stepBob = reducedMotion ? 0 : Math.sin(walkT * Math.PI * 10) * 4 * (1 - clamp01((p - 0.8) / 0.08));
+  const stepSway = reducedMotion ? 0 : Math.cos(walkT * Math.PI * 5) * 2.5 * (1 - clamp01((p - 0.8) / 0.08));
+  const interiorScale = 1.0 + walkT * 0.68;
+  const interiorOpacity = interiorIn * 0.82 * interiorOut;
 
   // Entourage header & 4 Pew Stops along the carpet (0.48 -> 0.86)
   const entourageHeaderOpacity = smooth(clamp01((p - 0.46) / 0.05)) * (1 - smooth(clamp01((p - 0.82) / 0.06)));
@@ -196,8 +198,23 @@ export default function DressToCeremony() {
         onPointerLeave={handlePointerLeave}
       >
         <div className="drone-viewport">
-          {/* Layer 1: 3D Perspective Church Interior Carpet Walk */}
-          <AisleCorridor3D walkT={walkT} opacity={interiorOpacity} tilt={tilt} />
+          {/* Layer 1: Watercolor Church Interior Carpet Walk */}
+          <div
+            className="aisle-watercolor-stage"
+            aria-hidden
+            style={{
+              opacity: interiorOpacity,
+              transform: `translate3d(${(stepSway + tilt.x * -4).toFixed(1)}px, ${(stepBob + tilt.y * -3).toFixed(1)}px, 0) scale(${interiorScale.toFixed(3)})`,
+            }}
+          >
+            <Image
+              className="aisle-watercolor-img"
+              src="/images/church-interior.png"
+              alt=""
+              width={864}
+              height={1152}
+            />
+          </div>
 
           {/* Layer 2: Church Exterior + 3D Arched Opening Doors */}
           <div
