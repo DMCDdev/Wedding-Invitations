@@ -391,24 +391,13 @@ body {
 .aisle-watercolor-stage {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   display: grid; place-items: center;
-  transform-origin: 50% 42%; will-change: opacity, transform;
+  transform-origin: 50% 62%; will-change: opacity, transform;
   -webkit-mask-image: radial-gradient(ellipse 84% 90% at 50% 50%, #000 58%, transparent 100%);
   mask-image: radial-gradient(ellipse 84% 90% at 50% 50%, #000 58%, transparent 100%);
 }
 .aisle-watercolor-img {
-  width: min(100vw, 66rem); height: 100%; object-fit: cover; object-position: 50% 45%;
+  width: auto; max-width: min(100vw, 52rem); max-height: 94svh; height: auto; object-fit: contain;
   display: block; mix-blend-mode: multiply; opacity: 0.72;
-}
-.aisle-passing-pews {
-  position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
-  display: grid; place-items: center;
-}
-.aisle-passing-pew {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  transform-origin: 50% 62%; will-change: transform, opacity;
-}
-.aisle-passing-pew-img {
-  width: min(100vw, 72rem); height: auto; display: block; mix-blend-mode: multiply;
 }
 .aisle-altar-layer {
   position: absolute; inset: 0; display: flex; flex-direction: column;
