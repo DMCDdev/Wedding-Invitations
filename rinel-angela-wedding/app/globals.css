@@ -371,6 +371,19 @@ body {
   margin: 0; max-width: 32rem; font-family: var(--font-serif), serif;
   font-size: clamp(0.96rem, 1.7vw, 1.08rem); line-height: 1.7; color: var(--ink);
 }
+.reception-themed {
+  position: relative; overflow: hidden;
+  min-height: clamp(24rem, 54vw, 34rem);
+  display: grid; place-items: center;
+  padding: 4rem 1.5rem;
+}
+.reception-bg-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 50%;
+  mix-blend-mode: multiply; opacity: 0.56; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
 .reception-foreground { position: relative; z-index: 2; }
 .drone-cue {
   position: absolute; bottom: 1.25rem; left: 50%; translate: -50% 0; z-index: 5;
