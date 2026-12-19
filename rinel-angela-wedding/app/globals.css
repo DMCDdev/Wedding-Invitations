@@ -228,6 +228,9 @@ body {
   display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem;
   color: var(--ink); text-decoration: none; letter-spacing: 0.06em; font-weight: 500;
 }
+.rsvp-banner-btn {
+  border: 0; background: transparent; padding: 0; font: inherit; cursor: pointer;
+}
 .rsvp-banner-cta { color: #86462a; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
 .rsvp-banner-sep { opacity: 0.45; }
 .rsvp-banner-close {
@@ -819,6 +822,22 @@ body {
   display: grid; place-items: center; padding: 1.25rem;
   background: rgba(45, 34, 23, 0.48); backdrop-filter: blur(4px);
 }
+.rsvp-status-backdrop { z-index: 50; }
+.rsvp-dialog-card {
+  position: relative; width: min(100%, 38rem); max-height: 90dvh; overflow-y: auto;
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--grain), var(--sheet);
+  border: 1px solid rgba(77, 62, 44, 0.24);
+  border-top: 3px solid #9f5830;
+  box-shadow: 0 1.4rem 3.2rem rgba(30, 22, 14, 0.28);
+  text-align: center;
+}
+.rsvp-dialog-close {
+  position: absolute; top: 0.75rem; right: 0.9rem; z-index: 3;
+  border: 0; background: transparent; color: var(--ink); cursor: pointer;
+  font-size: 1.6rem; line-height: 1; padding: 0.2rem 0.45rem; opacity: 0.7;
+}
+.rsvp-dialog-close:hover { opacity: 1; }
 .rsvp-modal-card {
   width: min(100%, 26rem); padding: 2.2rem 1.75rem;
   background: var(--grain), var(--sheet);

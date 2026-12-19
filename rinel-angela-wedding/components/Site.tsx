@@ -5,7 +5,7 @@ import Calendar from "./Calendar";
 import Details from "./Details";
 import Gifts from "./Gifts";
 import PaperCopy from "./PaperCopy";
-import Rsvp from "./Rsvp";
+import Rsvp, { RsvpModal } from "./Rsvp";
 
 const HOME = "r&a-invitation";
 const LINKS = [
@@ -56,20 +56,22 @@ function Countdown() {
 
 function RsvpBanner({
   count,
+  onOpenRsvp,
   onDismiss,
   sticky = false,
 }: {
   count: number;
+  onOpenRsvp: () => void;
   onDismiss: () => void;
   sticky?: boolean;
 }) {
   return (
     <div className={sticky ? "rsvp-banner sticky-rsvp-banner" : "rsvp-banner hero-rsvp-banner"}>
-      <a href="#rsvp" className="rsvp-banner-link">
+      <button type="button" className="rsvp-banner-link rsvp-banner-btn" onClick={onOpenRsvp}>
         <span className="rsvp-banner-count">{count} GUESTS RESPONDED</span>
         <span className="rsvp-banner-sep" aria-hidden>|</span>
         <span className="rsvp-banner-cta">CLICK RSVP TO RESPOND NOW!</span>
-      </a>
+      </button>
       <button
         type="button"
         className="rsvp-banner-close"
@@ -85,6 +87,7 @@ function RsvpBanner({
 export default function Site() {
   const [attendingCount, setAttendingCount] = useState<number>(0);
   const [bannerOpen, setBannerOpen] = useState(true);
+  const [rsvpModalOpen, setRsvpModalOpen] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const wasPastHeroRef = useRef(false);
   const heroRef = useRef<HTMLElement>(null);
@@ -156,6 +159,7 @@ export default function Site() {
       {bannerOpen && pastHero && (
         <RsvpBanner
           count={attendingCount}
+          onOpenRsvp={() => setRsvpModalOpen(true)}
           onDismiss={() => setBannerOpen(false)}
           sticky
         />
@@ -171,6 +175,7 @@ export default function Site() {
           {bannerOpen && (
             <RsvpBanner
               count={attendingCount}
+              onOpenRsvp={() => setRsvpModalOpen(true)}
               onDismiss={() => setBannerOpen(false)}
             />
           )}
@@ -184,6 +189,12 @@ export default function Site() {
 
         <Rsvp onRsvpSuccess={(c) => setAttendingCount(c.attending)} />
       </main>
+
+      <RsvpModal
+        open={rsvpModalOpen}
+        onClose={() => setRsvpModalOpen(false)}
+        onRsvpSuccess={(c) => setAttendingCount(c.attending)}
+      />
     </>
   );
 }
