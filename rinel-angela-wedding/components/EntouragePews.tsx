@@ -34,8 +34,8 @@ function pewWindow(p: number, start: number, fadeIn: number, fadeOutStart: numbe
   const exit = smooth(clamp01((p - fadeOutStart) / Math.max(0.01, end - fadeOutStart)));
   return {
     opacity: enter * (1 - exit),
-    scale: 0.84 + enter * 0.16 + exit * 0.14,
-    y: (1 - enter) * 32 - exit * 28,
+    scale: 0.72 + enter * 0.28 + exit * 0.22,
+    y: (1 - enter) * 42 - exit * 40,
     active: enter > 0.15 && exit < 0.85,
   };
 }
@@ -78,20 +78,22 @@ export default function EntouragePews() {
   const leftSponsors = PRINCIPAL_SPONSORS.filter((_, i) => i % 2 === 0);
   const rightSponsors = PRINCIPAL_SPONSORS.filter((_, i) => i % 2 === 1);
 
-  // Camera walks down the center carpet toward the altar (0.00 -> 0.82)
-  const walkT = smooth(clamp01(p / 0.82));
-  const interiorScale = 1.0 + walkT * 1.15;
+  // Camera walks down the center carpet toward the altar (0.00 -> 0.84) with subtle footstep cadence
+  const walkT = smooth(clamp01(p / 0.84));
+  const stepBob = reducedMotion ? 0 : Math.sin(walkT * Math.PI * 10) * 5 * (1 - clamp01((p - 0.72) / 0.12));
+  const stepSway = reducedMotion ? 0 : Math.cos(walkT * Math.PI * 5) * 3 * (1 - clamp01((p - 0.72) / 0.12));
+  const interiorScale = 1.0 + walkT * 1.35;
   const interiorOpacity = 1 - smooth(clamp01((p - 0.74) / 0.16));
 
   // Altar arrival with Priest, Bride, and Groom (0.74 -> 1.00)
   const altarIn = smooth(clamp01((p - 0.74) / 0.2));
   const altarScale = 0.88 + altarIn * 0.14;
 
-  // 4 Pew stops along the carpet
-  const row1 = pewWindow(p, 0.0, 0.07, 0.15, 0.22);
-  const row2 = pewWindow(p, 0.18, 0.07, 0.36, 0.43);
-  const row3 = pewWindow(p, 0.39, 0.07, 0.56, 0.63);
-  const row4 = pewWindow(p, 0.59, 0.07, 0.71, 0.78);
+  // 4 Pew stops along the carpet (Row 1 starts immediately as you step inside)
+  const row1 = pewWindow(p, -0.02, 0.06, 0.16, 0.24);
+  const row2 = pewWindow(p, 0.2, 0.07, 0.37, 0.45);
+  const row3 = pewWindow(p, 0.41, 0.07, 0.57, 0.65);
+  const row4 = pewWindow(p, 0.61, 0.07, 0.72, 0.8);
 
   return (
     <section
@@ -105,8 +107,8 @@ export default function EntouragePews() {
           className="aisle-bg-layer"
           aria-hidden
           style={{
-            opacity: interiorOpacity * 0.62,
-            transform: `scale(${interiorScale.toFixed(3)})`,
+            opacity: interiorOpacity * 0.72,
+            transform: `translate3d(${stepSway.toFixed(1)}px, ${stepBob.toFixed(1)}px, 0) scale(${interiorScale.toFixed(3)})`,
           }}
         >
           <Image
