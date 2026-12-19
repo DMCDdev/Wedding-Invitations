@@ -309,6 +309,8 @@ body {
   background: var(--grain), var(--sheet);
 }
 .drone-track.unified { height: 760svh; }
+.drone-track.unified-full { height: 1120svh; }
+.story-anchor { position: absolute; top: 69%; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-margin-top: var(--nav-h); }
 .drone-track.reduced { height: auto; }
 .drone-viewport {
   position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h));
@@ -326,6 +328,50 @@ body {
 .drone-guests { z-index: 4; }
 .drone-pew-layer { z-index: 6; padding-top: 1.5rem; }
 .drone-entourage-intro { z-index: 6; }
+.drone-story-overlay { z-index: 8; padding: 1.25rem; }
+
+/* Full-screen story scenes: Altar -> Kiss -> Celebration -> Reception */
+.scene-full-layer {
+  position: absolute; inset: 0; z-index: 7;
+  display: grid; place-items: center;
+  pointer-events: none; will-change: opacity, transform;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+.scene-full-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 45%;
+  display: block; mix-blend-mode: multiply; opacity: 0.9;
+}
+.scene-soft { opacity: 0.62; }
+.scene-bottom-caption {
+  position: absolute; bottom: clamp(1.2rem, 4svh, 2.6rem); left: 50%; translate: -50% 0;
+  z-index: 2; text-align: center; padding: 0.7rem 2rem;
+  background: radial-gradient(ellipse at center, rgba(248, 245, 238, 0.95) 0%, rgba(248, 245, 238, 0.78) 60%, rgba(248, 245, 238, 0) 92%);
+}
+.scene-bottom-caption h3 {
+  margin: 0; font-family: var(--font-serif), serif; font-weight: 600;
+  font-size: clamp(1.35rem, 3.2vw, 1.9rem); color: var(--ink);
+}
+.story-overlay-card {
+  width: min(94%, 38rem); text-align: center;
+  padding: clamp(1.6rem, 4vw, 2.6rem) clamp(1.3rem, 4vw, 2.6rem);
+  background: rgba(248, 245, 238, 0.9);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(77, 62, 44, 0.22);
+  border-top: 3px solid #9f5830;
+  box-shadow: 0 1.2rem 2.8rem rgba(50, 36, 22, 0.18);
+  display: flex; flex-direction: column; align-items: center; gap: 0.85rem;
+}
+.story-overlay-card h2 {
+  margin: 0; font-family: var(--font-serif), serif; font-weight: 600;
+  font-size: clamp(1.65rem, 4vw, 2.3rem); line-height: 1.15;
+}
+.story-overlay-card p {
+  margin: 0; max-width: 32rem; font-family: var(--font-serif), serif;
+  font-size: clamp(0.96rem, 1.7vw, 1.08rem); line-height: 1.7; color: var(--ink);
+}
+.reception-foreground { position: relative; z-index: 2; }
 .drone-cue {
   position: absolute; bottom: 1.25rem; left: 50%; translate: -50% 0; z-index: 5;
   margin: 0; font-family: var(--font-script), cursive; font-size: 1.35rem;
@@ -568,7 +614,7 @@ body {
   .card, .door, .band, .inner, .seal, .zoomer, .site-fade, .paper-copy, .entrance-bg { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .topbar, .countdown, .countdown-done { animation: none; }
   .drone-viewport, .aisle-viewport { position: static; height: auto; }
-  .drone-layer, .aisle-pew-layer, .aisle-altar-layer, .aisle-header { position: relative; inset: auto; transform: none !important; opacity: 1 !important; margin: 1.5rem auto; }
+  .drone-layer, .aisle-pew-layer, .aisle-altar-layer, .aisle-header, .scene-full-layer { position: relative; inset: auto; transform: none !important; opacity: 1 !important; margin: 1.5rem auto; }
   .site-bg-img { animation: none; opacity: 0; }
   .hero-col { animation: none; box-shadow: none; }
 }
