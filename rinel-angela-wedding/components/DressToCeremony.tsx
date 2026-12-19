@@ -21,6 +21,8 @@ const SWATCH_NAMES: Record<string, string> = {
   "#86462a": "Rich Espresso",
 };
 
+const PEW_PASSES = [0, 1, 2];
+
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
@@ -198,7 +200,7 @@ export default function DressToCeremony() {
         onPointerLeave={handlePointerLeave}
       >
         <div className="drone-viewport">
-          {/* Layer 1: Watercolor Church Interior Carpet Walk */}
+          {/* Layer 1: Watercolor Church Interior Carpet Walk + 2.5D Passing Watercolor Pews */}
           <div
             className="aisle-watercolor-stage"
             aria-hidden
@@ -215,6 +217,40 @@ export default function DressToCeremony() {
               height={1152}
             />
           </div>
+
+          {interiorOpacity > 0.02 && (
+            <div className="aisle-passing-pews" aria-hidden style={{ opacity: interiorOpacity }}>
+              {PEW_PASSES.map((i) => {
+                const cycle = ((walkT * 2.8 + i / PEW_PASSES.length) % 1 + 1) % 1;
+                const pewScale = 0.44 + cycle * 2.15;
+                const pewY = (cycle - 0.35) * 18;
+                const fade =
+                  cycle < 0.18
+                    ? cycle / 0.18
+                    : cycle > 0.78
+                      ? (1 - cycle) / 0.22
+                      : 1;
+                return (
+                  <div
+                    key={i}
+                    className="aisle-passing-pew"
+                    style={{
+                      opacity: fade * 0.86,
+                      transform: `translate3d(${(tilt.x * -6 * cycle).toFixed(1)}px, ${pewY.toFixed(1)}%, 0) scale(${pewScale.toFixed(3)})`,
+                    }}
+                  >
+                    <Image
+                      className="aisle-passing-pew-img"
+                      src="/images/pews-foreground.png"
+                      alt=""
+                      width={1344}
+                      height={756}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          )}
 
           {/* Layer 2: Church Exterior + 3D Arched Opening Doors */}
           <div

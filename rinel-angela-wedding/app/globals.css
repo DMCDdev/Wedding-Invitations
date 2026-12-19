@@ -399,6 +399,17 @@ body {
   width: min(100vw, 66rem); height: 100%; object-fit: cover; object-position: 50% 45%;
   display: block; mix-blend-mode: multiply; opacity: 0.72;
 }
+.aisle-passing-pews {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+  display: grid; place-items: center;
+}
+.aisle-passing-pew {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  transform-origin: 50% 62%; will-change: transform, opacity;
+}
+.aisle-passing-pew-img {
+  width: min(100vw, 72rem); height: auto; display: block; mix-blend-mode: multiply;
+}
 .aisle-altar-layer {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center; padding: 1.5rem;
