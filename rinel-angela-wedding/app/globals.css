@@ -824,14 +824,15 @@ body {
 }
 .rsvp-status-backdrop { z-index: 50; }
 .rsvp-dialog-card {
-  position: relative; width: min(100%, 38rem); max-height: 90dvh; overflow-y: auto;
-  padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.5rem);
+  position: relative; width: min(100%, 46rem); max-height: 90dvh; overflow-y: auto;
+  padding: clamp(2.2rem, 5vw, 3.6rem) clamp(1.4rem, 4.5vw, 3.2rem);
   background: var(--grain), var(--sheet);
-  border: 1px solid rgba(77, 62, 44, 0.24);
-  border-top: 3px solid #9f5830;
-  box-shadow: 0 1.4rem 3.2rem rgba(30, 22, 14, 0.28);
-  text-align: center;
+  font-family: var(--font-serif), serif; text-align: center;
+  border: 1px solid rgba(77, 62, 44, 0.22);
+  box-shadow: 0 1.4rem 3.2rem rgba(30, 22, 14, 0.28), inset 0 0 0 6px rgba(248, 245, 238, 0.65), inset 0 0 0 7px rgba(159, 88, 48, 0.18);
 }
+.rsvp-dialog-card h2 { margin: 0; font-size: clamp(1.85rem, 4.5vw, 2.5rem); font-weight: 600; line-height: 1.15; }
+.rsvp-dialog-card p { margin: 0; }
 .rsvp-dialog-close {
   position: absolute; top: 0.75rem; right: 0.9rem; z-index: 3;
   border: 0; background: transparent; color: var(--ink); cursor: pointer;

@@ -275,7 +275,15 @@ export function RsvpModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="rsvp-dialog-card">
+      <div className="rsvp-card rsvp-dialog-card">
+        <Image
+          className="rsvp-botanical"
+          src="/images/story-botanical.png"
+          alt=""
+          width={1344}
+          height={756}
+          aria-hidden
+        />
         <button
           type="button"
           className="rsvp-dialog-close"
@@ -284,7 +292,7 @@ export function RsvpModal({
         >
           &times;
         </button>
-        <RsvpContent compact onRsvpSuccess={onRsvpSuccess} onClose={onClose} />
+        <RsvpContent onRsvpSuccess={onRsvpSuccess} onClose={onClose} />
       </div>
     </div>
   );
