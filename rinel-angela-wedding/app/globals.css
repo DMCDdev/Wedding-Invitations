@@ -839,6 +839,39 @@ body {
   font-size: 1.6rem; line-height: 1; padding: 0.2rem 0.45rem; opacity: 0.7;
 }
 .rsvp-dialog-close:hover { opacity: 1; }
+
+/* footer ribbon & privacy modal */
+.site-footer {
+  position: relative;
+  background: var(--grain), linear-gradient(180deg, rgba(228, 221, 205, 0.55) 0%, rgba(214, 189, 159, 0.42) 100%);
+  border-top: 1px solid rgba(134, 70, 42, 0.25);
+  padding: 1.15rem 1.25rem;
+  text-align: center;
+  font-family: var(--font-sans), sans-serif;
+}
+.footer-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.45rem 0.75rem;
+  max-width: 56rem; margin: 0 auto; font-size: 0.84rem; color: var(--ink);
+}
+.footer-credit { margin: 0; }
+.footer-credit a { color: #86462a; font-weight: 600; text-decoration: none; }
+.footer-credit a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.footer-sep { opacity: 0.45; }
+.footer-privacy-btn {
+  border: 0; background: transparent; padding: 0.15rem 0.35rem;
+  font: inherit; color: #86462a; font-weight: 500; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 0.22em;
+}
+.footer-privacy-btn:hover { color: #5e301b; }
+.footer-privacy-btn:focus-visible { outline: 2px solid #5b4a33; outline-offset: 2px; }
+.privacy-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+  max-width: 34rem; margin: 0 auto;
+}
+.privacy-body {
+  display: grid; gap: 0.85rem; text-align: left; margin: 0.35rem 0 0.75rem;
+  font-size: 0.96rem; line-height: 1.7; color: var(--ink);
+}
 .rsvp-modal-card {
   width: min(100%, 26rem); padding: 2.2rem 1.75rem;
   background: var(--grain), var(--sheet);

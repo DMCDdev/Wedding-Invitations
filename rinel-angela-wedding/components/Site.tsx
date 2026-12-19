@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Calendar from "./Calendar";
 import Details from "./Details";
+import Footer from "./Footer";
 import Gifts from "./Gifts";
 import PaperCopy from "./PaperCopy";
 import Rsvp, { RsvpModal } from "./Rsvp";
@@ -188,6 +189,8 @@ export default function Site() {
         <Gifts />
 
         <Rsvp onRsvpSuccess={(c) => setAttendingCount(c.attending)} />
+
+        <Footer />
       </main>
 
       <RsvpModal
