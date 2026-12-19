@@ -119,42 +119,42 @@ export default function DressToCeremony() {
   const backScale = 0.74 - smooth(clamp01((p - 0.08) / 0.06)) * 0.08 + flyDownPast * 0.62;
   const backY = 92 + flyDownPast * 125;
 
-  // --- ACT 2: Church Enlarges -> Floating Venue Text -> Doors Open & Enter (0.04 -> 0.34) ---
+  // --- ACT 2: Church Enlarges -> Floating Venue Text -> Doors Open & Enter (0.04 -> 0.31) ---
   const churchRise = smooth(clamp01((p - 0.04) / 0.1));
-  const enterDoors = smooth(clamp01((p - 0.25) / 0.09));
-  const churchScale = 0.86 + churchRise * 0.34 + enterDoors * 1.95;
+  const enterDoors = smooth(clamp01((p - 0.23) / 0.08));
+  const churchScale = 0.86 + churchRise * 0.34 + enterDoors * 2.4;
   const churchY = (1 - churchRise) * -16;
   const churchRotateX = (1 - churchRise) * 12 + tilt.y * -3;
   const churchRotateY = tilt.x * 4;
-  const churchOpacity = smooth(clamp01((p - 0.03) / 0.05)) * (1 - smooth(clamp01((p - 0.3) / 0.05)));
+  const churchOpacity = smooth(clamp01((p - 0.03) / 0.05)) * (1 - smooth(clamp01((p - 0.27) / 0.04)));
 
   const titleIn = smooth(clamp01((p - 0.08) / 0.05));
-  const titleOut = 1 - smooth(clamp01((p - 0.25) / 0.04));
+  const titleOut = 1 - smooth(clamp01((p - 0.23) / 0.04));
   const titleOpacity = titleIn * titleOut;
-  const titleY = (1 - titleIn) * 18 - smooth(clamp01((p - 0.25) / 0.04)) * 24;
+  const titleY = (1 - titleIn) * 18 - smooth(clamp01((p - 0.23) / 0.04)) * 24;
 
-  const doorOpen = smooth(clamp01((p - 0.23) / 0.08));
+  const doorOpen = smooth(clamp01((p - 0.21) / 0.07));
   const doorAngle = doorOpen * 115;
 
   // --- ACT 3: Full-Background 16:9 Watercolor Interior Carpet Walk (0.27 -> 0.62) ---
-  const interiorIn = smooth(clamp01((p - 0.27) / 0.07));
+  const interiorIn = smooth(clamp01((p - 0.27) / 0.05));
   const interiorOut = 1 - smooth(clamp01((p - 0.58) / 0.06));
-  const walkT = smooth(clamp01((p - 0.3) / 0.3));
+  const walkT = smooth(clamp01((p - 0.31) / 0.29));
   const stepBob = reducedMotion ? 0 : Math.sin(walkT * Math.PI * 10) * 4 * (1 - clamp01((p - 0.56) / 0.06));
   const stepSway = reducedMotion ? 0 : Math.cos(walkT * Math.PI * 5) * 2.5 * (1 - clamp01((p - 0.56) / 0.06));
   const interiorScale = 1.0 + walkT * 0.72;
   const interiorOpacity = interiorIn * 0.9 * interiorOut;
 
-  // Entourage intro upon stepping inside, then 4 Pew Stops along the carpet
-  const entourageIntroIn = smooth(clamp01((p - 0.28) / 0.04));
-  const entourageIntroOut = 1 - smooth(clamp01((p - 0.34) / 0.04));
+  // Entourage intro appears cleanly AFTER church exterior fades out (0.31 -> 0.37), then row1 starts at 0.37 (zero overlap)
+  const entourageIntroIn = smooth(clamp01((p - 0.3) / 0.03));
+  const entourageIntroOut = 1 - smooth(clamp01((p - 0.35) / 0.025));
   const entourageIntroOpacity = entourageIntroIn * entourageIntroOut;
-  const entourageIntroY = (1 - entourageIntroIn) * 20 - smooth(clamp01((p - 0.34) / 0.04)) * 24;
+  const entourageIntroY = (1 - entourageIntroIn) * 18 - smooth(clamp01((p - 0.35) / 0.025)) * 20;
 
-  const row1 = pewWindow(p, 0.34, 0.03, 0.39, 0.42);
-  const row2 = pewWindow(p, 0.41, 0.03, 0.47, 0.5);
-  const row3 = pewWindow(p, 0.48, 0.03, 0.53, 0.56);
-  const row4 = pewWindow(p, 0.54, 0.03, 0.58, 0.61);
+  const row1 = pewWindow(p, 0.37, 0.025, 0.41, 0.44);
+  const row2 = pewWindow(p, 0.43, 0.025, 0.48, 0.51);
+  const row3 = pewWindow(p, 0.5, 0.025, 0.54, 0.57);
+  const row4 = pewWindow(p, 0.56, 0.025, 0.59, 0.62);
 
   // --- ACT 4: Full-Screen Altar with Priest, Bride & Groom (0.59 -> 0.70) ---
   const altarIn = smooth(clamp01((p - 0.59) / 0.06));
