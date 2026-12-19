@@ -305,7 +305,7 @@ body {
 .art-img { position: relative; width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
 
 .drone-track {
-  position: relative; height: 260svh;
+  position: relative; height: 360svh;
   background: var(--grain), var(--sheet);
 }
 .drone-track.reduced { height: auto; }

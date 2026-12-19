@@ -84,24 +84,24 @@ export default function DressToCeremony() {
   const backY = 44 + flyDownPast * 120;
 
   // Beat 2 -> 3 -> 4: Church enlarges prominently behind the guests' backs, levels out, then doors open & zoom inside
-  const churchRise = smooth(clamp01((p - 0.1) / 0.26));
-  const enterDoors = smooth(clamp01((p - 0.62) / 0.34));
-  const churchScale = 0.78 + churchRise * 0.3 + enterDoors * 1.85;
-  const churchY = (1 - churchRise) * -28;
-  const churchRotateX = (1 - churchRise) * 10 + tilt.y * -3;
+  const churchRise = smooth(clamp01((p - 0.12) / 0.3));
+  const enterDoors = smooth(clamp01((p - 0.72) / 0.26));
+  const churchScale = 0.72 + churchRise * 0.36 + enterDoors * 1.85;
+  const churchY = (1 - churchRise) * -32;
+  const churchRotateX = (1 - churchRise) * 12 + tilt.y * -3;
   const churchRotateY = tilt.x * 4;
-  const churchOpacity = smooth(clamp01((p - 0.1) / 0.14)) * (1 - smooth(clamp01((p - 0.86) / 0.14)));
+  const churchOpacity = smooth(clamp01((p - 0.1) / 0.14)) * (1 - smooth(clamp01((p - 0.88) / 0.12)));
 
-  // Floating Ceremony Venue title on top of the church
-  const titleIn = smooth(clamp01((p - 0.34) / 0.16));
-  const titleOut = 1 - smooth(clamp01((p - 0.64) / 0.14));
+  // Floating Ceremony Venue title: appears earlier and stays visible much longer before entering the church
+  const titleIn = smooth(clamp01((p - 0.24) / 0.14));
+  const titleOut = 1 - smooth(clamp01((p - 0.74) / 0.12));
   const titleOpacity = titleIn * titleOut;
-  const titleY = (1 - titleIn) * 20 - smooth(clamp01((p - 0.64) / 0.14)) * 24;
+  const titleY = (1 - titleIn) * 18 - smooth(clamp01((p - 0.74) / 0.12)) * 24;
 
   // Arched doors open + interior zooms forward
-  const doorOpen = smooth(clamp01((p - 0.56) / 0.24));
+  const doorOpen = smooth(clamp01((p - 0.66) / 0.22));
   const doorAngle = doorOpen * 115;
-  const interiorIn = smooth(clamp01((p - 0.68) / 0.3));
+  const interiorIn = smooth(clamp01((p - 0.76) / 0.24));
   const interiorScale = 0.58 + interiorIn * 0.46;
 
   return (
