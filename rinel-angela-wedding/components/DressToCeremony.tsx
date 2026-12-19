@@ -407,9 +407,9 @@ export default function DressToCeremony() {
             </div>
           </div>
 
-          {/* Layer 6: Full-Screen Altar with Priest, Bride & Groom */}
+          {/* Layer 6: Contained Altar with Priest, Bride & Groom + Clean Caption Below */}
           <div
-            className="scene-full-layer"
+            className="aisle-altar-layer"
             aria-hidden={altarIn < 0.05}
             style={{
               opacity: altarIn,
@@ -417,13 +417,13 @@ export default function DressToCeremony() {
             }}
           >
             <Image
-              className="scene-full-img"
+              className="aisle-altar-img"
               src="/images/altar-ceremony.png"
               alt="The bride and groom standing before the priest at the sunlit retablo altar"
               width={1152}
               height={864}
             />
-            <div className="scene-bottom-caption" style={{ opacity: altarCaptionOpacity }}>
+            <div className="altar-caption" style={{ opacity: altarCaptionOpacity }}>
               <p className="pew-kicker">At the Altar</p>
               <h3>Rinel &amp; Angela Kate</h3>
             </div>
