@@ -89,7 +89,7 @@ body {
 .rule { display: block; width: calc(14 * var(--u)); height: 1px; margin: calc(2.4 * var(--u)) auto; background: var(--seam); }
 .inner-save { margin: calc(6 * var(--u)) 0 0; font-size: calc(3 * var(--u)); font-weight: 500; letter-spacing: 0.22em; }
 .inner-date { margin: calc(1.5 * var(--u)) 0 0; font-size: calc(4.2 * var(--u)); font-weight: 500; }
-.slot { margin-top: calc(7 * var(--u)); height: calc(12 * var(--u)); width: 100%; display: grid; place-items: center; }
+.slot { margin-top: calc(7 * var(--u)); min-height: calc(12 * var(--u)); width: 100%; display: grid; place-items: center; }
 .band:focus-visible { outline: 0.6cqw solid #5b4a33; outline-offset: 0.8cqw; }
 
 /* gatefold doors */
@@ -193,6 +193,45 @@ body {
 }
 .topbar a:hover { text-decoration: underline; text-underline-offset: 0.35em; }
 .topbar a:focus-visible { outline: 2px solid #5b4a33; outline-offset: 2px; }
+.nav-rsvp-badge {
+  display: inline-grid; place-items: center; margin-left: 0.38rem;
+  min-width: 1.35rem; height: 1.25rem; padding: 0 0.35rem;
+  border-radius: 999px; background: #86462a; color: var(--sheet);
+  font-size: 0.72rem; font-weight: 600; line-height: 1; vertical-align: middle;
+}
+
+/* Hero & Sticky RSVP Banner */
+.hero-slot-stack { display: flex; flex-direction: column; align-items: center; gap: calc(3.2 * var(--u)); width: 100%; }
+.rsvp-banner {
+  display: flex; align-items: center; justify-content: center; gap: 0.65rem;
+  padding: 0.5rem 0.9rem;
+  background: rgba(241, 221, 205, 0.85);
+  border: 1px solid rgba(159, 88, 48, 0.38);
+  color: var(--ink);
+}
+.hero-rsvp-banner {
+  border-radius: 999px; max-width: 100%;
+  font-size: max(10px, calc(2.1 * var(--u)));
+}
+.sticky-rsvp-banner {
+  position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 9;
+  border-left: 0; border-right: 0; border-top: 0;
+  background: rgba(248, 245, 238, 0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(159, 88, 48, 0.3);
+  font-size: clamp(0.7rem, 2.2vw, 0.84rem);
+  padding: 0.45rem 1rem;
+}
+.rsvp-banner-link {
+  display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem;
+  color: var(--ink); text-decoration: none; letter-spacing: 0.06em; font-weight: 500;
+}
+.rsvp-banner-cta { color: #86462a; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.rsvp-banner-sep { opacity: 0.45; }
+.rsvp-banner-close {
+  border: 0; background: transparent; color: var(--ink); cursor: pointer;
+  font-size: 1.15rem; line-height: 1; padding: 0.1rem 0.3rem; opacity: 0.7;
+}
+.rsvp-banner-close:hover { opacity: 1; }
 
 /* The page is the paper itself: same width, same unit, over the same linen as the zoom. */
 /* the linen is only there for the zoom; once it settles it fades to plain paper */

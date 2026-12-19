@@ -1,3 +1,26 @@
+export const dynamic = "force-dynamic";
+
+type SheetCounts = { attending?: number; declined?: number; ok?: boolean };
+
+export async function GET() {
+  const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  if (!webhookUrl) {
+    return Response.json({ attending: 0, declined: 0 });
+  }
+
+  try {
+    const res = await fetch(webhookUrl, { method: "GET", cache: "no-store", redirect: "follow" });
+    if (!res.ok) return Response.json({ attending: 0, declined: 0 });
+    const data = (await res.json()) as SheetCounts;
+    return Response.json({
+      attending: typeof data.attending === "number" ? data.attending : 0,
+      declined: typeof data.declined === "number" ? data.declined : 0,
+    });
+  } catch {
+    return Response.json({ attending: 0, declined: 0 });
+  }
+}
+
 export async function POST(req: Request) {
   try {
     const body = (await req.json()) as {
@@ -8,7 +31,8 @@ export async function POST(req: Request) {
     };
 
     const name = body.name?.trim();
-    const attending = body.attending === "no" ? "Regretfully Declines" : "Joyfully Accepts";
+    const isYes = body.attending !== "no";
+    const attending = isYes ? "Joyfully Accepts" : "Regretfully Declines";
     const contact = body.contact?.trim() ?? "";
     const message = body.message?.trim() ?? "";
 
@@ -40,17 +64,28 @@ export async function POST(req: Request) {
       );
     }
 
-    // Optional Telegram notification (activates automatically once env vars are set)
+    let attendingCount = isYes ? 1 : 0;
+    let declinedCount = isYes ? 0 : 1;
+    try {
+      const sheetData = (await sheetRes.json()) as SheetCounts;
+      if (typeof sheetData.attending === "number") attendingCount = sheetData.attending;
+      if (typeof sheetData.declined === "number") declinedCount = sheetData.declined;
+    } catch {
+      // Older Apps Script without counts
+    }
+
     const tgToken = process.env.TELEGRAM_BOT_TOKEN;
     const tgChatId = process.env.TELEGRAM_CHAT_ID;
     if (tgToken && tgChatId) {
       const text =
-        `💌 New Wedding RSVP\n` +
-        `Name: ${name}\n` +
-        `Status: ${attending}\n` +
-        (contact ? `Contact: ${contact}\n` : "") +
-        (message ? `Message: ${message}\n` : "") +
-        `Time: ${timestamp}`;
+        `🔔 New RSVP Received!\n\n` +
+        `👤 Name: ${name}\n` +
+        `🗓 Attending: ${isYes ? "✅ Yes" : "❌ No"}\n` +
+        `👥 Guests: ${isYes ? 1 : 0}\n` +
+        `💬 Message: ${message || "—"}\n\n` +
+        `📊 --- Live Totals ---\n` +
+        `✅ Attending: ${attendingCount} (Total Guests: ${attendingCount})\n` +
+        `❌ Declined: ${declinedCount}`;
 
       await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
         method: "POST",
@@ -59,7 +94,7 @@ export async function POST(req: Request) {
       }).catch(() => {});
     }
 
-    return Response.json({ ok: true });
+    return Response.json({ ok: true, attending: attendingCount, declined: declinedCount });
   } catch {
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }

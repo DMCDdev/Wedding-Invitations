@@ -5,7 +5,11 @@ import { useEffect, useState } from "react";
 
 type ModalState = "closed" | "sending" | "success" | "error";
 
-export default function Rsvp() {
+export default function Rsvp({
+  onRsvpSuccess,
+}: {
+  onRsvpSuccess?: (counts: { attending: number; declined: number }) => void;
+}) {
   const [name, setName] = useState("");
   const [attending, setAttending] = useState<"yes" | "no">("yes");
   const [contact, setContact] = useState("");
@@ -48,11 +52,19 @@ export default function Rsvp() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, attending, contact, message }),
       });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
+      const data = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        attending?: number;
+        declined?: number;
+      };
       if (!res.ok || !data.ok) {
         setError(data.error || "Something went wrong. Please try again.");
         setModal("error");
       } else {
+        if (typeof data.attending === "number" && typeof data.declined === "number") {
+          onRsvpSuccess?.({ attending: data.attending, declined: data.declined });
+        }
         setModal("success");
       }
     } catch {

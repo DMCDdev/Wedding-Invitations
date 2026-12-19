@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Calendar from "./Calendar";
 import Details from "./Details";
 import Gifts from "./Gifts";
@@ -54,7 +54,60 @@ function Countdown() {
   );
 }
 
+function RsvpBanner({
+  count,
+  onDismiss,
+  sticky = false,
+}: {
+  count: number;
+  onDismiss: () => void;
+  sticky?: boolean;
+}) {
+  return (
+    <div className={sticky ? "rsvp-banner sticky-rsvp-banner" : "rsvp-banner hero-rsvp-banner"}>
+      <a href="#rsvp" className="rsvp-banner-link">
+        <span className="rsvp-banner-count">{count} GUESTS RESPONDED</span>
+        <span className="rsvp-banner-sep" aria-hidden>|</span>
+        <span className="rsvp-banner-cta">CLICK RSVP TO RESPOND NOW!</span>
+      </a>
+      <button
+        type="button"
+        className="rsvp-banner-close"
+        aria-label="Dismiss RSVP banner"
+        onClick={onDismiss}
+      >
+        &times;
+      </button>
+    </div>
+  );
+}
+
 export default function Site() {
+  const [attendingCount, setAttendingCount] = useState<number>(0);
+  const [bannerOpen, setBannerOpen] = useState(true);
+  const [pastHero, setPastHero] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    fetch("/api/rsvp", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d: { attending?: number }) => {
+        if (typeof d.attending === "number") setAttendingCount(d.attending);
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setPastHero(!entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <>
       <div className="site-bg" aria-hidden>
@@ -66,18 +119,46 @@ export default function Site() {
           <ul>
             {LINKS.map((l) => (
               <li key={l.id}>
-                <a href={"#" + l.id}>{l.label}</a>
+                <a href={"#" + l.id}>
+                  {l.label}
+                  {l.id === "rsvp" && (
+                    <span className="nav-rsvp-badge" aria-label={`${attendingCount} attending`}>
+                      {attendingCount}
+                    </span>
+                  )}
+                </a>
               </li>
             ))}
           </ul>
         </nav>
       </header>
 
+      {bannerOpen && pastHero && (
+        <RsvpBanner
+          count={attendingCount}
+          onDismiss={() => setBannerOpen(false)}
+          sticky
+        />
+      )}
+
       <main className="paper-page">
-        <section id={HOME} className="hero">
+        <section ref={heroRef} id={HOME} className="hero">
           <div className="hero-col">
             <div className="hero-pad">
-              <PaperCopy asH1 slot={<Countdown />} />
+              <PaperCopy
+                asH1
+                slot={
+                  <div className="hero-slot-stack">
+                    <Countdown />
+                    {bannerOpen && (
+                      <RsvpBanner
+                        count={attendingCount}
+                        onDismiss={() => setBannerOpen(false)}
+                      />
+                    )}
+                  </div>
+                }
+              />
             </div>
           </div>
         </section>
@@ -88,7 +169,7 @@ export default function Site() {
 
         <Gifts />
 
-        <Rsvp />
+        <Rsvp onRsvpSuccess={(c) => setAttendingCount(c.attending)} />
       </main>
     </>
   );
