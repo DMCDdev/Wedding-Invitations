@@ -136,14 +136,14 @@ export default function DressToCeremony() {
   const doorOpen = smooth(clamp01((p - 0.33) / 0.11));
   const doorAngle = doorOpen * 115;
 
-  // --- ACT 3: Continuous Watercolor Interior Carpet Walk (0.38 -> 0.88) ---
+  // --- ACT 3: Continuous Full-Background Watercolor Interior Carpet Walk (0.38 -> 0.88) ---
   const interiorIn = smooth(clamp01((p - 0.38) / 0.11));
   const interiorOut = 1 - smooth(clamp01((p - 0.82) / 0.08));
   const walkT = smooth(clamp01((p - 0.42) / 0.44));
   const stepBob = reducedMotion ? 0 : Math.sin(walkT * Math.PI * 10) * 4 * (1 - clamp01((p - 0.8) / 0.08));
   const stepSway = reducedMotion ? 0 : Math.cos(walkT * Math.PI * 5) * 2.5 * (1 - clamp01((p - 0.8) / 0.08));
-  const interiorScale = 1.0 + walkT * 0.68;
-  const interiorOpacity = interiorIn * 0.82 * interiorOut;
+  const interiorScale = 1.0 + walkT * 0.78;
+  const interiorOpacity = interiorIn * 0.92 * interiorOut;
 
   // Entourage header & 4 Pew Stops along the carpet (0.48 -> 0.86)
   const entourageHeaderOpacity = smooth(clamp01((p - 0.46) / 0.05)) * (1 - smooth(clamp01((p - 0.82) / 0.06)));
@@ -198,7 +198,7 @@ export default function DressToCeremony() {
         onPointerLeave={handlePointerLeave}
       >
         <div className="drone-viewport">
-          {/* Layer 1: Watercolor Church Interior Carpet Walk */}
+          {/* Layer 1: Full-Background 16:9 Watercolor Church Interior Carpet Walk */}
           <div
             className="aisle-watercolor-stage"
             aria-hidden
@@ -209,10 +209,10 @@ export default function DressToCeremony() {
           >
             <Image
               className="aisle-watercolor-img"
-              src="/images/church-interior.png"
+              src="/images/church-interior-wide.jpg"
               alt=""
-              width={864}
-              height={1152}
+              width={1344}
+              height={756}
             />
           </div>
 
