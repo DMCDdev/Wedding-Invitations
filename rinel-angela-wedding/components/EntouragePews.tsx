@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import {
   BRIDE_SIDE,
@@ -10,6 +9,7 @@ import {
   SECONDARY_SPONSORS,
   type Role,
 } from "@/lib/content";
+import AnimatedChurchInterior from "./AnimatedChurchInterior";
 
 function Roles({ roles }: { roles: Role[] }) {
   return (
@@ -62,13 +62,7 @@ export default function EntouragePews() {
     <section ref={rootRef} className="detail entourage-church" aria-label="Entourage">
       <div className="church-interior-sticky" aria-hidden>
         <div className="church-interior-frame">
-          <Image
-            className="church-interior-img"
-            src="/images/church-interior.png"
-            alt=""
-            width={864}
-            height={1152}
-          />
+          <AnimatedChurchInterior />
         </div>
       </div>
 

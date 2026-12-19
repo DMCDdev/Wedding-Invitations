@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CEREMONY, DRESS_CODE } from "@/lib/content";
+import AnimatedChurch from "./AnimatedChurch";
+import AnimatedGuests from "./AnimatedGuests";
 
 const SWATCH_NAMES: Record<string, string> = {
   "#d6bd9f": "Warm Sand",
@@ -125,13 +126,7 @@ export default function DressToCeremony() {
           }}
         >
           <div className="art-aura" style={{ background: activeColor }} aria-hidden />
-          <Image
-            className="art-img"
-            src="/images/dress-code-guests.png"
-            alt="Illustrated wedding guests wearing sand beige, champagne, terracotta, and espresso attire"
-            width={1152}
-            height={864}
-          />
+          <AnimatedGuests walking={!reducedMotion && progress < 0.65} activeColor={activeColor} />
         </div>
       </section>
 
@@ -184,41 +179,11 @@ export default function DressToCeremony() {
         <div
           className="church-portal-stage"
           style={{
-            opacity: 0.3 + churchApproach * 0.7,
+            opacity: 0.35 + churchApproach * 0.65,
             transform: `perspective(1100px) rotateX(${churchAngleX.toFixed(2)}deg) rotateY(${churchAngleY.toFixed(2)}deg) scale(${(0.92 + churchApproach * 0.08) * portalZoom})`,
           }}
         >
-          <Image
-            className="church-exterior-img"
-            src="/images/ceremony-venue.png"
-            alt="Watercolor illustration of Our Lady of Fatima Parish"
-            width={1152}
-            height={864}
-          />
-
-          {/* 3D Arched Wooden Doors aligned over the parish entrance */}
-          <div className="church-doorway" aria-hidden>
-            <div
-              className="doorway-glow"
-              style={{ opacity: doorOpen }}
-            >
-              <Image
-                className="doorway-interior-peek"
-                src="/images/church-interior.png"
-                alt=""
-                width={864}
-                height={1152}
-              />
-            </div>
-            <div
-              className="church-door church-door-l"
-              style={{ transform: `rotateY(${-doorAngle.toFixed(1)}deg)` }}
-            />
-            <div
-              className="church-door church-door-r"
-              style={{ transform: `rotateY(${doorAngle.toFixed(1)}deg)` }}
-            />
-          </div>
+          <AnimatedChurch doorAngle={doorAngle} />
         </div>
 
         <p
