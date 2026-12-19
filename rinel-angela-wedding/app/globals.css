@@ -243,8 +243,12 @@ body {
 @keyframes ring-out { to { box-shadow: 0 0 0 0 transparent; } }
 
 .paper-page { position: relative; z-index: 1; }
-.hero { min-height: 100svh; padding-top: var(--nav-h); display: grid; place-items: center; scroll-margin-top: 0; }
-.hero .slot { margin-top: calc(4.5 * var(--u)); }
+.hero { min-height: 100svh; padding: var(--nav-h) 0 1.25rem; display: grid; place-items: center; scroll-margin-top: 0; }
+.hero .inner-crest { width: calc(22 * var(--u)); }
+.hero .inner-names { margin-top: calc(3.6 * var(--u)); }
+.hero .inner-text { margin-top: calc(3.2 * var(--u)); }
+.hero .inner-save { margin-top: calc(4.2 * var(--u)); }
+.hero .slot { margin-top: calc(4 * var(--u)); }
 /* same size as the zoomed paper, so its content looks identical; the page around it is not limited */
 .hero-col {
   --col: min(100vw, calc(100svh * 0.736));
