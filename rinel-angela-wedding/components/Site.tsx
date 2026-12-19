@@ -189,9 +189,9 @@ export default function Site() {
         <Gifts />
 
         <Rsvp onRsvpSuccess={(c) => setAttendingCount(c.attending)} />
-
-        <Footer />
       </main>
+
+      <Footer />
 
       <RsvpModal
         open={rsvpModalOpen}

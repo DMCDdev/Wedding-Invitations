@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="footer-inner">
           <p className="footer-credit">
             Rinel &amp; Angela Kate &middot; 01.23.2027 &middot; Crafted by{" "}
-            <a href="https://github.com/DMCDdev" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.facebook.com/DMCDdev" target="_blank" rel="noopener noreferrer">
               DMCDdev
             </a>
           </p>
