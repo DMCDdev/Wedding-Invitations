@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Calendar from "./Calendar";
 import Details from "./Details";
+import Gifts from "./Gifts";
 import PaperCopy from "./PaperCopy";
 
 const HOME = "r&a-invitation";
@@ -84,12 +85,12 @@ export default function Site() {
 
         <Details />
 
-        {LINKS.filter((l) => l.id === "gifts" || l.id === "rsvp").map((l) => (
-          <section key={l.id} id={l.id} className="block">
-            <h2>{l.label}</h2>
-            <p>More content coming soon.</p>
-          </section>
-        ))}
+        <Gifts />
+
+        <section id="rsvp" className="block">
+          <h2>RSVP</h2>
+          <p>More content coming soon.</p>
+        </section>
       </main>
     </>
   );
