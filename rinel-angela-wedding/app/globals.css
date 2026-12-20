@@ -139,6 +139,7 @@ body {
   display: grid; place-items: center;
   font-family: var(--font-script), cursive; font-size: 5.4cqw;
 }
+.hint-mobile { display: none; }
 
 /* kraft band with wax seal */
 .band {
@@ -908,6 +909,10 @@ body {
   /* portrait background; the card sits low so the "You're Invited!" envelope stays above it */
   .entrance-bg, .site-bg-img { background-image: url("/images/entrance-bg-mobile.webp"); }
   .card { --w: min(52vw, 24.2svh); --angle: 130deg; translate: 0 17svh; }
+  .card[data-stage="closed"] { cursor: pointer; }
+  .card[data-stage="closed"] .band { pointer-events: none; }
+  .hint-desktop { display: none; }
+  .hint-mobile { display: inline; }
   .topbar { padding: 0 1rem; }
   .topbar ul { overflow-x: auto; }
   .topbar ul { gap: 1rem; }

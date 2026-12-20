@@ -30,7 +30,10 @@ function Front() {
         </p>
         <p className="date">01.23.2027</p>
       </div>
-      <p className="hint">Click the band to slide open</p>
+      <p className="hint">
+        <span className="hint-desktop">Click the band to slide open</span>
+        <span className="hint-mobile">Tap invitation to open</span>
+      </p>
     </>
   );
 }
@@ -113,7 +116,16 @@ export default function Entrance() {
         className="zoomer"
         style={zoomed && zoom ? { transform: `scale(${zoom.k}) translate(${zoom.dx}px, ${zoom.dy}px)` } : undefined}
       >
-      <div className="card" data-stage={stage} data-open={opened}>
+      <div
+        className="card"
+        data-stage={stage}
+        data-open={opened}
+        onClick={() => {
+          if (stage === "closed" && window.matchMedia("(max-width: 640px)").matches) {
+            setStage("band-off");
+          }
+        }}
+      >
         <div className="base" />
 
         <div className="inner" ref={innerRef} aria-hidden={stage !== "open"}>
