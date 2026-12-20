@@ -116,16 +116,7 @@ export default function Entrance() {
         className="zoomer"
         style={zoomed && zoom ? { transform: `scale(${zoom.k}) translate(${zoom.dx}px, ${zoom.dy}px)` } : undefined}
       >
-      <div
-        className="card"
-        data-stage={stage}
-        data-open={opened}
-        onClick={() => {
-          if (stage === "closed" && window.matchMedia("(max-width: 640px)").matches) {
-            setStage("band-off");
-          }
-        }}
-      >
+      <div className="card" data-stage={stage} data-open={opened}>
         <div className="base" />
 
         <div className="inner" ref={innerRef} aria-hidden={stage !== "open"}>
@@ -152,6 +143,15 @@ export default function Entrance() {
         >
           <Image className="seal" src="/images/wax-seal.png" alt="" width={480} height={480} />
         </button>
+
+        {stage === "closed" && (
+          <button
+            type="button"
+            className="card-open-hit"
+            aria-label="Open the invitation"
+            onClick={() => setStage("band-off")}
+          />
+        )}
       </div>
       </div>
 
