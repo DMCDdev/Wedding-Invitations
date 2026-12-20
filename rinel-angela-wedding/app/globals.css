@@ -158,6 +158,7 @@ body {
 .card:not([data-stage="closed"]) .band { transform: translateY(400%) rotate(-3deg); opacity: 0; pointer-events: none; }
 .card-open-hit {
   display: none; position: absolute; inset: 0; z-index: 4;
+  width: 100%; height: 100%;
   padding: 0; border: 0; background: transparent; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -910,12 +911,14 @@ body {
   .card { translate: -3.5vw 0; }
 }
 
+@media (max-width: 768px), (pointer: coarse) {
+  .card-open-hit { display: block; }
+}
+
 @media (max-width: 640px) {
   /* portrait background; the card sits low so the "You're Invited!" envelope stays above it */
   .entrance-bg, .site-bg-img { background-image: url("/images/entrance-bg-mobile.webp"); }
   .card { --w: min(52vw, 24.2svh); --angle: 130deg; translate: 0 17svh; }
-  .card-open-hit { display: block; }
-  .card[data-stage="closed"] .band { pointer-events: none; }
   .hint-desktop { display: none; }
   .hint-mobile { display: inline; }
   .topbar { padding: 0 1rem; }
